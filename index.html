@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8"><title>CG Exam Prep</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f4f6fb;--c:#fff;--t:#1b2233;--m:#6b7488;--p:#4f46e5;--g:#16a34a;--b:#e3e7f1;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--c:#181d2e;--t:#e8ebf5;--m:#9aa3b8;--p:#818cf8;--g:#4ade80;--b:#2a3150;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1320;--c:#181d2e;--t:#e8ebf5;--m:#9aa3b8;--p:#818cf8;--g:#4ade80;--b:#2a3150;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*:before,*:after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:900px;margin:0 auto}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--b)}
+.top{display:flex;align-items:center;gap:8px}.top h1{font-size:18px;margin:0;flex:1}
+button{font:inherit;color:inherit;border:1px solid var(--b);background:var(--c);border-radius:10px;padding:8px 12px}
+button.pr{background:var(--p);color:#fff;border-color:var(--p)}
+input,textarea,select{width:100%;font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px;margin-top:6px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}.chips button{white-space:nowrap;padding:5px 11px;border-radius:99px;font-size:13px}
+.chips .on{background:var(--p);color:#fff;border-color:var(--p)}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:12px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px}
+.card b{display:block}.card small,.sm{color:var(--m);font-size:12px}
+.bar{height:6px;background:var(--b);border-radius:9px;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.sum{margin:12px 12px 0;padding:12px;border-radius:14px;background:var(--p);color:#fff}.sum .bar{background:rgba(255,255,255,.3)}.sum .bar i{background:#fff}
+.tree{padding:8px 8px 40px}
+.r{display:flex;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid var(--b)}
+.ar{width:18px;text-align:center;color:var(--m)}
+.cb{flex:none;width:22px;height:22px;border:2px solid var(--m);border-radius:6px;display:grid;place-items:center;font-size:14px;line-height:1;color:#fff}
+.cb.on{background:var(--g);border-color:var(--g)}.cb.part{background:var(--p);border-color:var(--p)}
+.nm{flex:1;min-width:0;overflow-wrap:anywhere}.r em{font-style:normal;font-size:11px;color:var(--m)}
+.ib{padding:2px 7px;color:var(--p);font-size:17px}
+.dn .nm{text-decoration:line-through;color:var(--m)}
+.md{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.bx{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.bx h3{margin:0 0 6px}.bx button{display:block;width:100%;margin-top:8px;text-align:left}.bx .row{display:flex;gap:8px}.bx .row button{text-align:center}
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+</head><body><div id="app"></div><div id="md"></div>
+<script>
+const SUB={
+M:["Maths","Number System=Types of Numbers[Natural/Whole/Prime],HCF & LCM,Divisibility,Simplification[BODMAS/Surds & Indices],Average,Ages\nArithmetic=Percentage,Ratio & Proportion,Profit & Loss,Discount,Simple & Compound Interest,Time & Work[Pipes & Cisterns],Time Speed Distance[Trains/Boats],Mixture & Alligation,Partnership\nAlgebra=Linear Equations,Quadratic Equations,Identities,Inequalities\nGeometry=Lines & Angles,Triangles[Congruence/Similarity/Centres],Circles,Quadrilaterals\nMensuration=2D Shapes,3D Solids\nTrigonometry=Ratios & Identities,Heights & Distances\nData Interpretation=Tables,Bar & Line Graph,Pie Chart,Permutation & Probability"],
+R:["Reasoning","Verbal=Series[Number/Letter],Coding-Decoding,Analogy,Classification,Blood Relations,Direction Sense,Ranking & Order,Syllogism,Clock & Calendar,Puzzles & Seating,Statement & Conclusion\nNon-Verbal=Figure Series,Mirror & Water Image,Paper Folding,Embedded Figures,Cube & Dice,Venn Diagram"],
+E:["English","Grammar=Tenses,Articles,Prepositions,Subject-Verb Agreement,Voice[Active/Passive],Narration,Error Spotting\nVocabulary=Synonyms & Antonyms,One Word Substitution,Idioms & Phrases,Spelling\nComprehension=Reading Passage,Cloze Test,Para Jumbles,Sentence Improvement"],
+H:["Hindi","Vyakaran=Sandhi,Samas,Upsarg-Pratyay,Sangya-Sarvnam-Visheshan,Kriya & Kaal,Ras-Chhand-Alankar,Muhavare-Lokokti\nShabd Gyan=Paryayvachi,Vilom,Anekarthi,Shuddh-Ashuddh,Ek Shabd\nSahitya=Hindi Sahitya Itihas,Lekhak & Rachnayein\nGadyansh & Patra=Apathit Gadyansh,Patra Lekhan"],
+G:["General Knowledge","History=Ancient[Indus Valley/Vedic Age/Mauryan/Gupta],Medieval[Delhi Sultanate/Mughals/Bhakti-Sufi],Modern[1857 Revolt/Gandhi Era/Freedom Movement],Art & Culture\nGeography=Solar System,Indian Physical[Rivers/Mountains/Soils],Climate,Resources,World Geography\nPolity=Constitution Making,Preamble,Fundamental Rights & Duties,DPSP,Parliament,President & PM,Judiciary,Amendments,Panchayati Raj\nEconomy=Basic Concepts,Planning & NITI Aayog,Banking & RBI,Budget & Taxes,Govt Schemes\nScience=Physics Basics,Chemistry Basics,Biology Basics,Human Body & Diseases\nCurrent Affairs=National,International,Sports,Awards,Books,Defence,Schemes"],
+C:["Chhattisgarh GK","CG History=Prachin Kaal[Dakshin Kosal/Sharabhpuriya/Somvanshi],Kalchuri & Nagvanshi,Maratha & British Rule,Freedom Movement in CG,Rajya Nirman\nCG Geography=Location & Districts,Rivers,Mountains & Plateaus,Soil,Forest & Wildlife,Climate,Minerals,Irrigation & Power\nCG Polity=Administration,Panchayati Raj,Vidhan Sabha,Govt Schemes\nCG Culture=Folk Dance,Folk Songs,Tribes,Festivals,Handicraft,Tourist Places,Language & Literature\nCG Economy=Agriculture,Industries,Budget & Plans"],
+K:["Computer","Basics=Hardware,Software,Memory & Storage,Number System,Generations\nMS Office=Word,Excel,PowerPoint\nInternet & Security=Networking,Email,Cyber Security,Shortcut Keys"],
+S:["General Science","Physics=Motion,Force,Work & Energy,Light,Sound,Heat,Electricity,Magnetism\nChemistry=Matter,Acids & Bases,Metals & Non-Metals,Carbon,Periodic Table\nBiology=Cell,Plants,Human Body,Diseases,Environment"],
+P:["Physics","Mechanics=Units & Measurement,Motion,Laws of Motion,Work Power Energy,Gravitation,Rotation\nHeat=Thermometry,Thermodynamics,Kinetic Theory\nOptics & Waves=Ray Optics,Wave Optics,Sound\nElectricity & Magnetism=Electrostatics,Current,Magnetism,EMI & AC\nModern Physics=Atoms,Nuclei,Semiconductors"],
+Y:["Chemistry","Physical=Mole Concept,Atomic Structure,Thermodynamics,Equilibrium,Electrochemistry\nInorganic=Periodic Table,Chemical Bonding,Metals,p-block\nOrganic=Nomenclature,Hydrocarbons,Functional Groups,Biomolecules"],
+B:["Biology","Botany=Cell,Plant Kingdom,Morphology,Photosynthesis,Genetics\nZoology=Animal Kingdom,Human Physiology,Reproduction,Evolution,Ecology"],
+T:["Teaching Aptitude","Child Development=Growth & Development,Piaget-Vygotsky-Kohlberg,Inclusive Education,Learning Theories\nPedagogy=Teaching Methods,Evaluation,TLM,NEP 2020,RTE Act\nSubject Pedagogy=Language,Maths,EVS"],
+X:["Technical Subject","Core Subject=Fundamentals,Core Theory,Numericals,Standards & Codes\nGeneral Engg=Engineering Mechanics,Strength of Materials,Basic Electrical,Drawing\nPrevious Papers=Subject-wise PYQ,Topic Tests"],
+A:["Agriculture","Agronomy,Soil Science,Horticulture,Plant Protection,Agri Extension,Animal Husbandry".replace(/,/g,"=Basic,Advanced\n")+"=Basic,Advanced"],
+N:["Nursing","Anatomy & Physiology=Systems,Cell & Tissue\nFundamentals of Nursing=Procedures,Ethics\nMedical-Surgical=Disorders,Care Plans\nCommunity Health=Programmes,Epidemiology\nPharmacology=Drug Classes,Dosage\nMidwifery=Antenatal,Labour,Postnatal"],
+F:["Banking & Finance","Banking=History of Banking,RBI Functions,Types of Banks,Payment Systems\nFinance=Budget,Taxes,Insurance,Financial Institutions,Markets\nBanking Current Affairs=Recent News,Schemes"],
+L:["Law","Constitution=Fundamental Rights,DPSP,Judiciary\nCriminal Law=IPC/BNS,CrPC/BNSS,Evidence Act/BSA\nCivil Law=CPC,Contract Act,Limitation Act,Transfer of Property"],
+U:["UPSC Pattern","Prelims=GS Paper 1,CSAT[Comprehension/Reasoning/Numeracy]\nMains=GS 1,GS 2,GS 3,GS 4,Essay,Optional\nInterview=DAF Prep,Mock Interviews"]};
+const REV={n:"Practice & Revision",c:["Mock Tests","Previous Year Papers","Revision Notes","Weak Areas"].map(n=>({n,c:[]}))};
+const D="G,C,M,R,H,E";
+const GR=[["CG Jobs",`CGPSC SSE (Dy. Collector/DSP)|Graduation|U,C,G,R,E
+CGPSC SES (Engineer)|BE/B.Tech|X,C,G
+CGPSC Civil Judge|LLB|L,C,G,E
+CGPSC Asst. Prof. & Librarian|PG + NET/SET/PhD|X,T,G,C
+Vyapam Patwari|12th/Graduation + Computer|G,C,M,R,H,K
+Vyapam Revenue Inspector|Graduation|G,C,M,R,H,K
+Vyapam Hostel Superintendent|Graduation|G,C,R,H,T
+Vyapam ADEO|Graduation (as per ad)|G,C,M,R,H
+Vyapam Group 1|Graduation|${D}
+Vyapam Group 2 (SG1 & SG2)|Graduation|${D}
+Vyapam Group 3,4,5,6|10th/12th/Grad (per post)|G,C,M,R,H
+Vyapam AG-3 & DEO|Graduation + Computer|G,C,M,R,H,K
+Vyapam Stenographer|12th/Grad + Steno speed|G,C,H,E,K
+Vyapam Mandi Inspector/SI|Graduation|G,C,M,R,H
+Vyapam Food Inspector|B.Sc (Chem/Food/Bio)|G,C,S,R
+Vyapam Labour Inspector|Graduation|G,C,R,H,L
+Vyapam Amin/Canal Patwari|10th/12th + Survey (per ad)|G,C,M,R
+Vyapam Sub-Engineer|Diploma Civil/Elec/Mech|X,G,C
+Vyapam RAEO|Diploma/B.Sc Agriculture|A,G,C
+Vyapam Teacher (Lecturer/Teacher/Asst)|D.El.Ed/B.Ed/PG + TET|T,G,C,H,E
+CG TET|12th+D.El.Ed / Grad+B.Ed|T,H,E,M,S
+CG SET|PG 50%|G,C,T,R
+CG Police SI/Subedar/Platoon Cdr|Graduation|${D}
+CG Police Constable|12th pass|G,C,M,R,H
+CG Transport SI & Constable|Graduation (SI) / 12th|G,C,M,R,H
+CG Forest Guard & Forester|12th / Graduation|G,C,M,R,H,S
+CG Excise Constable|12th pass|G,C,M,R,H
+CG Jail Prahari|12th pass|G,C,M,R,H
+CG High Court AG-3 & Steno|Graduation + Computer/Steno|G,C,H,E,K`],
+["CG Entrance",`CG PET|12th PCM|P,Y,M
+CG PPT|10th (Maths & Science)|M,S
+CG PPHT|12th PCM/PCB|P,Y,B,M
+CG PAT|12th PCM/PCB/Agri|P,Y,B,M
+CG PVPT|12th PCB/PCM|P,Y,B
+CG Pre B.Ed|Graduation 50%|T,G,H,E,R
+CG Pre D.El.Ed|12th pass|T,G,H,M,R
+CG Pre BA/BSc B.Ed|12th pass|T,G,H,E,R
+CG Pre M.Ed|B.Ed + Graduation|T,G,R
+CG B.Sc Nursing|12th PCB|N,B,P,Y
+CG M.Sc Nursing|B.Sc Nursing + 1 yr exp|N
+CG Post Basic Nursing|GNM + 12th|N
+CG Pre MCA|Graduation with Maths|M,R,E,K`],
+["SSC",`SSC CGL|Graduation|M,R,G,E
+SSC CHSL|12th pass|M,R,G,E
+SSC MTS & Havaldar|10th pass|M,R,G,E
+SSC CPO|Graduation|M,R,G,E
+SSC GD Constable|10th pass|M,R,G,H
+SSC JE|Diploma/BE Civil-Mech-Elec|X,R,G
+SSC Steno Grade C & D|12th + Steno|R,G,E
+SSC JHT/CHT|Master's Hindi/English + Translation|H,E
+SSC Selection Post|10th/12th/Graduation|M,R,G,E
+SSC Delhi Police Constable|12th pass|M,R,G,K
+SSC LDCE (Dept.)|Dept. employees|M,R,G,E`],
+["Railway",`RRB NTPC Graduate|Graduation|M,R,G
+RRB NTPC Undergraduate|12th pass|M,R,G
+RRB Group D (Level-1)|10th / ITI|M,R,G,S
+RRB ALP|10th + ITI/Diploma|M,R,S,X
+RRB Technician|10th+ITI / Diploma|M,R,S,X
+RRB JE & DMS/CMA|Diploma/BE|X,G,R
+RRB Station Master|Graduation|M,R,G
+RRB Section Controller|Graduation|M,R,G
+RRB Paramedical|Diploma/Degree (relevant)|N,G,R
+RRB Ministerial & Isolated|Graduation/specific degree|G,R,E,H
+RPF Sub-Inspector|Graduation|M,R,G
+RPF Constable|10th pass|M,R,G
+RRB SSE|BE/B.Tech or Diploma|X,G,R`],
+["UPSC",`UPSC Civil Services (IAS/IPS)|Graduation|U,G,E
+UPSC IFoS|Bachelor's Sci/Agri/Forestry/Engg|U,G,S
+UPSC ESE/IES|BE/B.Tech|X,G
+UPSC CDS|Graduation (Engg for INA/AFA)|M,E,G
+UPSC NDA & NA|12th (PCM for AF/Navy)|M,G,E
+UPSC CAPF (AC)|Graduation|U,G,E
+UPSC Geo-Scientist|M.Sc Geology/Geophysics|S,G
+UPSC IES/ISS|PG Economics/Stats|X,G
+UPSC CMS|MBBS|B,G
+UPSC EPFO (EO/AO/APFC)|Graduation|G,M,R,E,L`],
+["Banking",`IBPS PO|Graduation|M,R,E,F
+IBPS Clerk|Graduation|M,R,E,F,K
+IBPS RRB (Scale I/II/III, OA)|Graduation|M,R,E,F,K
+IBPS SO|Degree in specialisation|X,E,F
+SBI PO|Graduation|M,R,E,F
+SBI Clerk (JA)|Graduation|M,R,E,F
+SBI SO|Relevant degree/exp|X,F,E
+RBI Grade B|Graduation 60%|M,R,E,F,G
+RBI Assistant|Graduation 50%|M,R,E,K
+NABARD Grade A/B|Graduation 60%|F,A,E,R
+SEBI Grade A|Graduation/PG|F,E,G,R
+LIC AAO & ADO|Graduation|M,R,E,F,G
+NIACL AO & Assistant|Graduation|M,R,E,F,G`],
+["Defence & Tech",`AFCAT|Graduation (12th PCM tech)|M,R,E,G
+IAF Agniveervayu|12th pass|M,E,P,R
+Navy SSR/MR (Agniveer)|10th/12th|M,S,G,R
+Army Agniveer|10th/12th|M,G,S,R
+Coast Guard Navik/Yantrik|10th/12th/Diploma|M,S,R,G
+CISF/CRPF/BSF/ITBP/SSB HC & Tradesman|10th/12th|M,R,G,H
+IB ACIO|Graduation|G,R,M,E
+IB SA/Executive & MTS|10th pass|G,R,M,E
+ISRO Scientist/Technical Asst|BE/Diploma|X,G
+DRDO CEPTAM|Diploma/B.Sc|X,G,R
+BARC OCES/DGFS|BE/M.Sc|X,S,G
+GATE (PSU)|BE/B.Tech|X,M,R,E`],
+["Teaching & Other",`CTET|12th+D.El.Ed / Grad+B.Ed|T,H,E,M,S
+KVS & NVS|B.Ed/Graduate/PG (per post)|T,G,E,H,R
+EMRS|B.Ed/Graduation|T,G,E,R
+India Post GDS|10th (Maths/English)|M,E,H
+FCI|Graduation|M,R,E,G
+ESIC (UDC/Steno/MTS/SSO)|12th/Graduation|M,R,E,G
+Supreme/High Court JCA|Graduation + Computer|E,G,K,R
+CSIR ASO & SO|Graduation|M,R,G,E
+NTA Central Univ./IGNOU/JNU/DU|As per post|G,T,E`]];
+const EX=[];GR.forEach(([g,t])=>t.split("\n").forEach(l=>{const[n,q,s]=l.split("|");EX.push({id:"e"+EX.length,n,q,s,g})}));
+const GN=["All","Started",...GR.map(x=>x[0]),"My Exams"];
+let S;try{S=JSON.parse(localStorage.getItem("cgprep")||"")}catch(e){}
+S=Object.assign({d:{},a:{},x:[],o:{},th:""},S||{});
+const save=()=>{try{localStorage.setItem("cgprep",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+function theme(){S.th?document.documentElement.setAttribute("data-theme",S.th):document.documentElement.removeAttribute("data-theme")}theme();
+function parse(t){return t.split("\n").map(l=>{const[n,r]=l.split("=");return{n,c:(r||"").split(",").filter(Boolean).map(s=>{const m=s.match(/^([^\[]+)(?:\[(.*)\])?$/);return{n:m[1],c:m[2]?m[2].split("/").map(x=>({n:x,c:[]})):[]}})}})}
+const PC={};const sub=k=>PC[k]||(PC[k]={n:SUB[k][0],c:parse(SUB[k][1])});
+const all=()=>EX.concat(S.x.map(x=>({...x,g:"My Exams"})));
+const root=e=>({n:e.n,c:[...(e.s||"").split(",").filter(k=>SUB[k]).map(sub),REV]});
+const kids=(n,k)=>[...n.c.map(c=>[c,k+"›"+c.n,0]),...(S.a[k]||[]).map(c=>[{n:c,c:[]},k+"›"+c,1])];
+function cnt(n,k){const ks=kids(n,k);if(!ks.length)return[S.d[k]?1:0,1];let d=0,t=0;ks.forEach(([c,kk])=>{const r=cnt(c,kk);d+=r[0];t+=r[1]});return[d,t]}
+function setAll(n,k,v){const ks=kids(n,k);if(!ks.length){v?S.d[k]=1:delete S.d[k]}else ks.forEach(([c,kk])=>setAll(c,kk,v))}
+let V={ex:null,q:"",g:"All"},M={};
+function ask(title,fields,ok,cb,note){
+ $("md").innerHTML=`<div class="md"><div class="bx"><h3>${esc(title)}</h3>${note?`<div class="sm">${note}</div>`:""}${fields.map(f=>f.t=="s"?`<select id="f_${f.id}">${f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:f.t=="a"?`<textarea id="f_${f.id}" rows="${f.r||4}" placeholder="${esc(f.p||"")}">${esc(f.v||"")}</textarea>`:`<input id="f_${f.id}" placeholder="${esc(f.p||"")}">`).join("")}<div class="row" style="margin-top:12px"><button data-m="x">Cancel</button>${ok?`<button class="pr" data-m="ok">${ok}</button>`:""}</div></div></div>`;
+ ask.cb=()=>{const v={};fields.forEach(f=>v[f.id]=$("f_"+f.id).value.trim());close();cb&&cb(v)};
+ const f=document.querySelector("#md input,#md textarea");f&&f.id!="f_bk"&&f.focus()}
+const close=()=>$("md").innerHTML="";
+const split=s=>s.split(/[\n,]/).map(x=>x.replace(/[›]/g,"").trim()).filter(Boolean);
+function render(){V.ex?exam():home()}
+function home(){
+ const L=all().map(e=>{const[d,t]=cnt(root(e),e.id);return{e,d,t}});
+ const st=L.filter(x=>x.d>0),D=st.reduce((a,x)=>a+x.d,0),T=st.reduce((a,x)=>a+x.t,0),p=T?Math.round(D/T*100):0;
+ $("app").innerHTML=`<div class="hd"><div class="top"><h1>📚 CG Exam Prep</h1><button data-a="menu">⋮ Menu</button></div><input id="q" placeholder="Exam khojein… (SSC, Patwari, PET)" value="${esc(V.q)}"><div class="chips">${GN.map(g=>`<button data-g="${esc(g)}" class="${V.g==g?"on":""}">${g}</button>`).join("")}</div></div><div class="sum"><b>${st.length} exam started</b> • ${D}/${T} topics done<div class="bar"><i style="width:${p}%"></i></div>${p}% overall</div><div class="grid" id="lst"></div>`;
+ $("q").oninput=e=>{V.q=e.target.value;lst(L)};lst(L)}
+function lst(L){
+ const q=V.q.toLowerCase(),r=L.filter(x=>(V.g=="All"||(V.g=="Started"?x.d>0:x.e.g==V.g))&&(x.e.n+" "+x.e.q).toLowerCase().includes(q));
+ $("lst").innerHTML=r.map(({e,d,t})=>{const p=Math.round(d/t*100);return`<div class="card" data-a="open" data-k="${esc(e.id)}"><b>${esc(e.n)}</b><small>🎓 ${esc(e.q)}</small><div class="bar"><i style="width:${p}%"></i></div><small>${d}/${t} • ${p}%</small></div>`}).join("")||`<div class="sm" style="padding:20px">Koi exam nahi mila. Menu se naya exam jodein.</div>`}
+function row(n,k,u,dep){
+ M[k]=n;const ks=kids(n,k),[d,t]=cnt(n,k),op=S.o[k],full=d==t;
+ let h=`<div class="r ${full?"dn":""}" style="padding-left:${dep*14+4}px"><span class="ar" data-a="tg" data-k="${esc(k)}">${ks.length?(op?"▾":"▸"):""}</span><span class="cb ${full?"on":d?"part":""}" role="checkbox" data-a="ck" data-k="${esc(k)}">${full?"✓":d?"–":""}</span><span class="nm" data-a="${ks.length?"tg":"ck"}" data-k="${esc(k)}">${esc(n.n)}</span>${ks.length?`<em>${d}/${t}</em>`:""}<span class="ib" data-a="ad" data-k="${esc(k)}">＋</span>${u?`<span class="ib" data-a="del" data-k="${esc(k)}">✕</span>`:""}</div>`;
+ if(op)ks.forEach(([c,kk,uu])=>h+=row(c,kk,uu,dep+1));return h}
+function exam(){
+ const e=all().find(x=>x.id==V.ex);if(!e){V.ex=null;return home()}
+ const r=root(e),[d,t]=cnt(r,e.id),p=Math.round(d/t*100);M={};M[e.id]=r;
+ $("app").innerHTML=`<div class="hd"><div class="top"><button data-a="back">←</button><h1>${esc(e.n)}</h1><button data-a="menu">⋮</button></div><div class="sm" style="margin-top:6px">🎓 ${esc(e.q)}</div><div class="bar"><i style="width:${p}%"></i></div><div class="sm">${d}/${t} topics • ${p}%</div><div class="row" style="display:flex;gap:6px;margin-top:6px"><button data-a="ad" data-k="${esc(e.id)}">＋ Subject/Topic</button><button data-a="all" data-v="1">▾ Sab kholein</button><button data-a="all" data-v="0">▸ Band</button></div></div><div class="tree">${kids(r,e.id).map(([c,k,u])=>row(c,k,u,0)).join("")}</div>`}
+function openAll(n,k,v){kids(n,k).forEach(([c,kk])=>{if(kids(c,kk).length){v?S.o[kk]=1:delete S.o[kk];openAll(c,kk,v)}})}
+let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
+function menu(){
+ const e=V.ex&&all().find(x=>x.id==V.ex);
+ $("md").innerHTML=`<div class="md"><div class="bx"><h3>Menu</h3><button data-m="newex">＋ Naya exam jodein</button><button data-m="bk">💾 Backup / Restore</button><button data-m="th">🌓 Theme badlein (Auto/Light/Dark)</button><button data-m="inst">📲 App install karein</button>${e?`<button data-m="rex">↺ Is exam ka progress reset</button>${e.id[0]=="c"?`<button data-m="dex">🗑 Yeh exam delete</button>`:""}`:""}<button data-m="rall">⚠ Sab data reset</button><button data-m="x">Band karein</button></div></div>`}
+document.addEventListener("click",ev=>{
+ const m=ev.target.closest("[data-m]");
+ if(m){const a=m.dataset.m,e=V.ex&&all().find(x=>x.id==V.ex);
+  if(a=="x")close();else if(a=="ok")ask.cb();
+  else if(a=="newex")ask("Naya exam",[{id:"n",p:"Exam ka naam"},{id:"q",p:"Qualification (short)"},{id:"s",t:"a",r:2,p:"Subjects (optional): Maths,Reasoning,GK ... baad me bhi add kar sakte hain"}],"Add",v=>{if(!v.n)return;const x={id:"c"+Date.now(),n:v.n,q:v.q||"-",s:""};S.x.push(x);if(v.s)S.a[x.id]=split(v.s);save();render()});
+  else if(a=="bk"){$("md").innerHTML=`<div class="md"><div class="bx"><h3>Backup / Restore</h3><div class="sm">Copy karke safe rakhein. Restore ke liye purana text paste karke Restore dabayein.</div><textarea id="f_bk" rows="7">${esc(JSON.stringify(S))}</textarea><div class="row" style="margin-top:10px"><button data-m="cp">Copy</button><button class="pr" data-m="rs">Restore</button><button data-m="x">Close</button></div></div></div>`}
+  else if(a=="cp"){const t=$("f_bk");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}}
+  else if(a=="rs"){try{const o=JSON.parse($("f_bk").value);S=Object.assign({d:{},a:{},x:[],o:{},th:""},o);save();theme();close();render()}catch(e){$("f_bk").value="Invalid backup text"}}
+  else if(a=="th"){S.th=S.th==""?"dark":S.th=="dark"?"light":"";save();theme();close()}
+  else if(a=="inst"){if(dp){dp.prompt();close()}else ask("App install",[],"",null,"Chrome menu (⋮) → “Add to Home screen” / “Install app”. iPhone Safari: Share → “Add to Home Screen”. Phir yeh app jaise khulega aur data phone me save rahega.")}
+  else if(a=="rex")ask("Reset?",[],"Reset",()=>{Object.keys(S.d).forEach(k=>{if(k==e.id||k.startsWith(e.id+"›"))delete S.d[k]});save();render()},"Is exam ke saare checks hat jayenge.");
+  else if(a=="dex")ask("Exam delete?",[],"Delete",()=>{S.x=S.x.filter(x=>x.id!=e.id);Object.keys(S.d).concat(Object.keys(S.a)).forEach(k=>{if(k.startsWith(e.id)){delete S.d[k];delete S.a[k]}});V.ex=null;save();render()});
+  else if(a=="rall")ask("Sab reset?",[],"Haan, reset",()=>{S={d:{},a:{},x:[],o:{},th:S.th};V.ex=null;save();render()},"Saara progress aur custom data delete ho jayega.");
+  return}
+ const el=ev.target.closest("[data-a],[data-g]");if(!el)return;
+ if(el.dataset.g){V.g=el.dataset.g;return home()}
+ const a=el.dataset.a,k=el.dataset.k,n=M[k];
+ if(a=="menu")menu();else if(a=="open"){V.ex=k;scrollTo(0,0);exam()}else if(a=="back"){V.ex=null;home()}
+ else if(a=="tg"){S.o[k]?delete S.o[k]:S.o[k]=1;save();exam()}
+ else if(a=="ck"){const[d,t]=cnt(n,k);setAll(n,k,d!=t);save();exam()}
+ else if(a=="all"){const e=all().find(x=>x.id==V.ex);openAll(root(e),e.id,el.dataset.v=="1");save();exam()}
+ else if(a=="ad")ask("Jodein: "+(n&&k.indexOf("›")>0?n.n:"Subject/Topic"),[{id:"v",t:"a",p:"Ek line ya comma = ek item"}],"Add",v=>{const it=split(v.v);if(!it.length)return;S.a[k]=(S.a[k]||[]).concat(it);S.o[k]=1;save();exam()});
+ else if(a=="del")ask("Delete: "+n.n+"?",[],"Delete",()=>{const i=k.lastIndexOf("›"),p=k.slice(0,i);S.a[p]=(S.a[p]||[]).filter(x=>x!=n.n);Object.keys(S.d).concat(Object.keys(S.a),Object.keys(S.o)).forEach(x=>{if(x==k||x.startsWith(k+"›")){delete S.d[x];delete S.a[x];delete S.o[x]}});save();exam()})
+});
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>

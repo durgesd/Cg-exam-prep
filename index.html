@@ -1,240 +1,457 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="utf-8"><title>CG Exam Prep</title>
+<html lang="en"><head><meta charset="utf-8"><title>CG Exam Prep</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4f46e5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6d5efc"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--bg:#f4f6fb;--c:#fff;--t:#1b2233;--m:#6b7488;--p:#4f46e5;--g:#16a34a;--b:#e3e7f1;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1320;--c:#181d2e;--t:#e8ebf5;--m:#9aa3b8;--p:#818cf8;--g:#4ade80;--b:#2a3150;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1320;--c:#181d2e;--t:#e8ebf5;--m:#9aa3b8;--p:#818cf8;--g:#4ade80;--b:#2a3150;color-scheme:dark}
+:root{--bg:#f6f4ff;--c:#fff;--t:#17152b;--m:#6e6a8a;--b:#e7e4f7;--p:#6d5efc;--p2:#b05cff;--g:#12b981;--gl:rgba(255,255,255,.75);--sh:0 8px 28px rgba(60,40,140,.11);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0b1a;--c:#17142b;--t:#ece9ff;--m:#9b97bd;--b:#2a2648;--gl:rgba(23,20,43,.78);--sh:0 8px 28px rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0b1a;--c:#17142b;--t:#ece9ff;--m:#9b97bd;--b:#2a2648;--gl:rgba(23,20,43,.78);--sh:0 8px 28px rgba(0,0,0,.45);color-scheme:dark}
+:root[data-theme="amoled"]{--bg:#000;--c:#0c0c12;--t:#f1efff;--m:#8f8bb0;--b:#1d1b2e;--gl:rgba(0,0,0,.8);--sh:none;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*:before,*:after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:900px;margin:0 auto}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 12px;border-bottom:1px solid var(--b)}
-.top{display:flex;align-items:center;gap:8px}.top h1{font-size:18px;margin:0;flex:1}
-button{font:inherit;color:inherit;border:1px solid var(--b);background:var(--c);border-radius:10px;padding:8px 12px}
-button.pr{background:var(--p);color:#fff;border-color:var(--p)}
-input,textarea,select{width:100%;font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px;margin-top:6px}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}.chips button{white-space:nowrap;padding:5px 11px;border-radius:99px;font-size:13px}
-.chips .on{background:var(--p);color:#fff;border-color:var(--p)}
-.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));padding:12px}
-.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:12px}
-.card b{display:block}.card small,.sm{color:var(--m);font-size:12px}
-.bar{height:6px;background:var(--b);border-radius:9px;margin:8px 0 4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
-.sum{margin:12px 12px 0;padding:12px;border-radius:14px;background:var(--p);color:#fff}.sum .bar{background:rgba(255,255,255,.3)}.sum .bar i{background:#fff}
-.tree{padding:8px 8px 40px}
-.r{display:flex;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid var(--b)}
-.ar{width:18px;text-align:center;color:var(--m)}
-.cb{flex:none;width:22px;height:22px;border:2px solid var(--m);border-radius:6px;display:grid;place-items:center;font-size:14px;line-height:1;color:#fff}
-.cb.on{background:var(--g);border-color:var(--g)}.cb.part{background:var(--p);border-color:var(--p)}
-.nm{flex:1;min-width:0;overflow-wrap:anywhere}.r em{font-style:normal;font-size:11px;color:var(--m)}
-.ib{padding:2px 7px;color:var(--p);font-size:17px}
-.dn .nm{text-decoration:line-through;color:var(--m)}
-.md{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
-.bx{background:var(--bg);width:100%;max-width:520px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
-.bx h3{margin:0 0 6px}.bx button{display:block;width:100%;margin-top:8px;text-align:left}.bx .row{display:flex;gap:8px}.bx .row button{text-align:center}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-</head><body><div id="app"></div><div id="md"></div>
+body{margin:0;color:var(--t);background:radial-gradient(700px 360px at 85% -5%,color-mix(in srgb,var(--p) 20%,transparent),transparent),radial-gradient(600px 300px at -5% 12%,color-mix(in srgb,var(--p2) 14%,transparent),transparent),var(--bg);background-attachment:fixed;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Mukta",sans-serif;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--gl);backdrop-filter:blur(14px);z-index:30}
+.w{max-width:1000px;margin:0 auto;padding:0 14px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--b);background:var(--c);border-radius:14px;padding:8px 13px;transition:transform .15s,background .2s}
+button:active{transform:scale(.94)}
+input,textarea,select{width:100%;font:inherit;color:var(--t);background:var(--c);border:1px solid var(--b);border-radius:14px;padding:11px 13px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent)}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--gl);backdrop-filter:blur(18px);border-bottom:1px solid var(--b)}
+.hb{display:flex;align-items:center;gap:10px;padding:10px 0}
+.lg{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--p),var(--p2));display:grid;place-items:center;font-size:21px;box-shadow:0 4px 14px color-mix(in srgb,var(--p) 50%,transparent)}
+.hb .tt{flex:1;min-width:0;line-height:1.2}.hb .tt b{font-size:17px;display:block}.hb small,.sm{color:var(--m);font-size:12px}
+.ib2{padding:7px 11px;font-weight:700;border-radius:12px}
+.hero{margin:14px 0;border-radius:26px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2) 70%,#ff7ab6);box-shadow:var(--sh);--rc:#fff;--rt:rgba(255,255,255,.28);animation:up .6s both;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hr{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}.hr h2{margin:2px 0 6px;font-size:21px;line-height:1.25}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.2);font-size:12.5px}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;position:relative;z-index:1}
+.stg div{background:rgba(255,255,255,.16);border-radius:16px;padding:9px 6px;text-align:center}.stg b{font-size:19px;display:block}.stg small{color:rgba(255,255,255,.85)}
+.wk{display:flex;gap:6px;align-items:flex-end;height:64px;margin-top:14px;position:relative;z-index:1}
+.wk i{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-style:normal;font-size:10px;gap:3px}
+.wk u{width:100%;border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.85);height:var(--h);min-height:4px;animation:gr .8s both}
+.wk s{text-decoration:none;opacity:.85}
+.cont{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;background:var(--c);box-shadow:var(--sh);margin-bottom:14px;border-left:6px solid var(--a1);animation:up .6s .1s both;cursor:pointer}
+.cont div{flex:1;min-width:0}.cont b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl{display:flex;gap:7px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
+.fl button{white-space:nowrap;border-radius:99px;padding:6px 13px;font-size:13.5px}
+.fl .on{background:linear-gradient(135deg,var(--a1,var(--p)),var(--a2,var(--p2)));color:#fff;border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--a1,var(--p)) 45%,transparent)}
+.sel{display:flex;gap:8px;margin:2px 0 10px}.sel select{padding:8px 10px;font-size:13.5px}.sel button{padding:6px 11px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}.grid.ls{grid-template-columns:1fr}
+@keyframes up{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes gr{from{height:0}}@keyframes rg{from{stroke-dashoffset:var(--c)}}@keyframes pop{50%{transform:scale(1.35)}}
+.cd{position:relative;border-radius:24px;background:var(--c);box-shadow:var(--sh);overflow:hidden;cursor:pointer;animation:up .55s both;animation-delay:calc(var(--i)*55ms);transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column}
+.cd:hover{transform:translateY(-4px)}.cd:active{transform:scale(.97)}
+.ct{display:flex;align-items:center;gap:8px;padding:11px 14px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:12.5px}
+.ct .ic{font-size:20px}.ct .gp{flex:1;opacity:.95;font-weight:600}
+.pin{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:50%;width:30px;height:30px;padding:0;font-size:15px}.pin.on{background:#ffc83d;color:#7a4b00}
+.cbd{padding:12px 14px 4px;flex:1}.cbd h3{margin:0 0 4px;font-size:16px;line-height:1.35}
+.ql{font-size:12.5px;color:var(--m)}
+.chs{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}.chs i{font-style:normal;font-size:11px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--a1) 14%,transparent);color:var(--a1)}
+.cf{display:flex;align-items:center;gap:12px;padding:10px 14px 14px}
+.c1{background:linear-gradient(150deg,var(--a1),var(--a2));color:#fff;--rc:#fff;--rt:rgba(255,255,255,.3)}.c1 .ct{background:none}.c1 .ql{color:rgba(255,255,255,.85)}.c1 .chs i{background:rgba(255,255,255,.2);color:#fff}.c1 small{color:rgba(255,255,255,.85)}
+.c2{border-left:7px solid var(--a1);background:linear-gradient(100deg,color-mix(in srgb,var(--a1) 11%,var(--c)),var(--c) 70%)}.c2 .ct{background:none;color:var(--t)}.c2 .pin{background:var(--b);color:var(--m)}.c2 .pin.on{background:#ffc83d;color:#7a4b00}
+.ls .cd{flex-direction:row;align-items:center}.ls .ct{flex-direction:column;padding:10px}.ls .ct .gp{display:none}.ls .cbd{padding:10px}.ls .chs{display:none}.ls .cf{padding:10px}
+.rt{stroke:var(--rt,var(--b))}.rp{stroke:var(--rc,var(--a1,var(--p)));animation:rg 1s cubic-bezier(.2,.8,.2,1)}.rtx{fill:currentColor;font-weight:700}
+.eh{margin:14px 0;border-radius:26px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:var(--sh);--rc:#fff;--rt:rgba(255,255,255,.3);animation:up .5s both}
+.eh .r1{display:flex;justify-content:space-between;gap:8px}.eh .r2{display:flex;align-items:center;gap:12px;margin-top:10px}.eh h1{font-size:20px;line-height:1.3;margin:0 0 6px}.eh .r2>div{flex:1;min-width:0}
+.eh button{background:rgba(255,255,255,.2);color:#fff;border:0}.eh .pin.on{background:#ffc83d}
+.ia{display:flex;gap:6px}
+.tb{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.tb input{flex:1 1 100%}.tb button{font-size:13px;padding:6px 11px}
+.sc{background:var(--c);border-radius:22px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden;animation:up .5s both}
+.sh{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;background:linear-gradient(90deg,color-mix(in srgb,var(--a1) 12%,transparent),transparent)}
+.sn{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}.sn small{display:block;font-weight:400}
+.sb{padding:0 8px 8px}
+.r{display:flex;align-items:center;gap:7px;padding:8px 4px;border-top:1px solid var(--b)}
+.ar{width:18px;text-align:center;color:var(--m);transition:transform .2s}
+.cb{flex:none;width:24px;height:24px;border:2px solid var(--m);border-radius:8px;display:grid;place-items:center;font-size:14px;line-height:1;color:#fff;transition:.2s}
+.cb.on{background:var(--g);border-color:var(--g);animation:pop .3s}.cb.part{background:var(--a1);border-color:var(--a1)}
+.nm{flex:1;min-width:0;overflow-wrap:anywhere}.r em{font-style:normal;font-size:11px;color:var(--m);background:var(--b);padding:1px 7px;border-radius:99px}
+.ib{padding:2px 8px;color:var(--a1);font-size:17px;font-weight:700}
+.dn>.nm{text-decoration:line-through;color:var(--m)}
+.nv{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--gl);backdrop-filter:blur(20px);border-top:1px solid var(--b);display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+.nv div{display:flex;max-width:520px;width:100%;gap:6px}.nv button{flex:1;border:0;background:none;font-size:12px;padding:6px;border-radius:16px;color:var(--m)}.nv b{display:block;font-size:20px}.nv .on{background:color-mix(in srgb,var(--p) 14%,transparent);color:var(--p);font-weight:700}
+.cardx{background:var(--c);border-radius:22px;box-shadow:var(--sh);padding:16px;margin:12px 0;animation:up .5s both}.cardx h3{margin:0 0 10px}
+.gb{margin:10px 0}.gb .bar{height:9px;background:var(--b);border-radius:9px;overflow:hidden;margin-top:4px}.gb .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--a1),var(--a2));animation:bw 1s both}@keyframes bw{from{width:0}}
+.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.bd div{text-align:center;padding:12px 6px;border-radius:18px;background:var(--bg);font-size:12.5px}.bd b{font-size:28px;display:block}.bd .lk{opacity:.35;filter:grayscale(1)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1;min-width:70px}.seg .on{background:var(--p);color:#fff;border-color:var(--p)}
+.set button.f{display:block;width:100%;text-align:left;margin-top:8px}
+.md{position:fixed;inset:0;background:rgba(5,3,20,.55);backdrop-filter:blur(4px);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:up .25s both}
+.bx{background:var(--bg);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+.bx h3{margin:0 0 6px}.bx input,.bx textarea,.bx select{margin-top:8px}.bx .row{display:flex;gap:8px;margin-top:12px}.bx .row button{flex:1}.pr{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;border:0}
+#ts{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b1740;color:#fff;padding:10px 18px;border-radius:99px;z-index:50;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center}#ts.on{opacity:1}
+.cf2{position:fixed;top:-10px;width:9px;height:14px;z-index:60;border-radius:2px;animation:fall 1.4s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="w" id="app"></div><nav class="nv" id="nv"></nav><div id="md"></div><div id="ts"></div>
 <script>
 const SUB={
-M:["Maths","Number System=Types of Numbers[Natural/Whole/Prime],HCF & LCM,Divisibility,Simplification[BODMAS/Surds & Indices],Average,Ages\nArithmetic=Percentage,Ratio & Proportion,Profit & Loss,Discount,Simple & Compound Interest,Time & Work[Pipes & Cisterns],Time Speed Distance[Trains/Boats],Mixture & Alligation,Partnership\nAlgebra=Linear Equations,Quadratic Equations,Identities,Inequalities\nGeometry=Lines & Angles,Triangles[Congruence/Similarity/Centres],Circles,Quadrilaterals\nMensuration=2D Shapes,3D Solids\nTrigonometry=Ratios & Identities,Heights & Distances\nData Interpretation=Tables,Bar & Line Graph,Pie Chart,Permutation & Probability"],
-R:["Reasoning","Verbal=Series[Number/Letter],Coding-Decoding,Analogy,Classification,Blood Relations,Direction Sense,Ranking & Order,Syllogism,Clock & Calendar,Puzzles & Seating,Statement & Conclusion\nNon-Verbal=Figure Series,Mirror & Water Image,Paper Folding,Embedded Figures,Cube & Dice,Venn Diagram"],
-E:["English","Grammar=Tenses,Articles,Prepositions,Subject-Verb Agreement,Voice[Active/Passive],Narration,Error Spotting\nVocabulary=Synonyms & Antonyms,One Word Substitution,Idioms & Phrases,Spelling\nComprehension=Reading Passage,Cloze Test,Para Jumbles,Sentence Improvement"],
-H:["Hindi","Vyakaran=Sandhi,Samas,Upsarg-Pratyay,Sangya-Sarvnam-Visheshan,Kriya & Kaal,Ras-Chhand-Alankar,Muhavare-Lokokti\nShabd Gyan=Paryayvachi,Vilom,Anekarthi,Shuddh-Ashuddh,Ek Shabd\nSahitya=Hindi Sahitya Itihas,Lekhak & Rachnayein\nGadyansh & Patra=Apathit Gadyansh,Patra Lekhan"],
-G:["General Knowledge","History=Ancient[Indus Valley/Vedic Age/Mauryan/Gupta],Medieval[Delhi Sultanate/Mughals/Bhakti-Sufi],Modern[1857 Revolt/Gandhi Era/Freedom Movement],Art & Culture\nGeography=Solar System,Indian Physical[Rivers/Mountains/Soils],Climate,Resources,World Geography\nPolity=Constitution Making,Preamble,Fundamental Rights & Duties,DPSP,Parliament,President & PM,Judiciary,Amendments,Panchayati Raj\nEconomy=Basic Concepts,Planning & NITI Aayog,Banking & RBI,Budget & Taxes,Govt Schemes\nScience=Physics Basics,Chemistry Basics,Biology Basics,Human Body & Diseases\nCurrent Affairs=National,International,Sports,Awards,Books,Defence,Schemes"],
-C:["Chhattisgarh GK","CG History=Prachin Kaal[Dakshin Kosal/Sharabhpuriya/Somvanshi],Kalchuri & Nagvanshi,Maratha & British Rule,Freedom Movement in CG,Rajya Nirman\nCG Geography=Location & Districts,Rivers,Mountains & Plateaus,Soil,Forest & Wildlife,Climate,Minerals,Irrigation & Power\nCG Polity=Administration,Panchayati Raj,Vidhan Sabha,Govt Schemes\nCG Culture=Folk Dance,Folk Songs,Tribes,Festivals,Handicraft,Tourist Places,Language & Literature\nCG Economy=Agriculture,Industries,Budget & Plans"],
-K:["Computer","Basics=Hardware,Software,Memory & Storage,Number System,Generations\nMS Office=Word,Excel,PowerPoint\nInternet & Security=Networking,Email,Cyber Security,Shortcut Keys"],
-S:["General Science","Physics=Motion,Force,Work & Energy,Light,Sound,Heat,Electricity,Magnetism\nChemistry=Matter,Acids & Bases,Metals & Non-Metals,Carbon,Periodic Table\nBiology=Cell,Plants,Human Body,Diseases,Environment"],
-P:["Physics","Mechanics=Units & Measurement,Motion,Laws of Motion,Work Power Energy,Gravitation,Rotation\nHeat=Thermometry,Thermodynamics,Kinetic Theory\nOptics & Waves=Ray Optics,Wave Optics,Sound\nElectricity & Magnetism=Electrostatics,Current,Magnetism,EMI & AC\nModern Physics=Atoms,Nuclei,Semiconductors"],
-Y:["Chemistry","Physical=Mole Concept,Atomic Structure,Thermodynamics,Equilibrium,Electrochemistry\nInorganic=Periodic Table,Chemical Bonding,Metals,p-block\nOrganic=Nomenclature,Hydrocarbons,Functional Groups,Biomolecules"],
-B:["Biology","Botany=Cell,Plant Kingdom,Morphology,Photosynthesis,Genetics\nZoology=Animal Kingdom,Human Physiology,Reproduction,Evolution,Ecology"],
-T:["Teaching Aptitude","Child Development=Growth & Development,Piaget-Vygotsky-Kohlberg,Inclusive Education,Learning Theories\nPedagogy=Teaching Methods,Evaluation,TLM,NEP 2020,RTE Act\nSubject Pedagogy=Language,Maths,EVS"],
-X:["Technical Subject","Core Subject=Fundamentals,Core Theory,Numericals,Standards & Codes\nGeneral Engg=Engineering Mechanics,Strength of Materials,Basic Electrical,Drawing\nPrevious Papers=Subject-wise PYQ,Topic Tests"],
-A:["Agriculture","Agronomy,Soil Science,Horticulture,Plant Protection,Agri Extension,Animal Husbandry".replace(/,/g,"=Basic,Advanced\n")+"=Basic,Advanced"],
-N:["Nursing","Anatomy & Physiology=Systems,Cell & Tissue\nFundamentals of Nursing=Procedures,Ethics\nMedical-Surgical=Disorders,Care Plans\nCommunity Health=Programmes,Epidemiology\nPharmacology=Drug Classes,Dosage\nMidwifery=Antenatal,Labour,Postnatal"],
-F:["Banking & Finance","Banking=History of Banking,RBI Functions,Types of Banks,Payment Systems\nFinance=Budget,Taxes,Insurance,Financial Institutions,Markets\nBanking Current Affairs=Recent News,Schemes"],
-L:["Law","Constitution=Fundamental Rights,DPSP,Judiciary\nCriminal Law=IPC/BNS,CrPC/BNSS,Evidence Act/BSA\nCivil Law=CPC,Contract Act,Limitation Act,Transfer of Property"],
-U:["UPSC Pattern","Prelims=GS Paper 1,CSAT[Comprehension/Reasoning/Numeracy]\nMains=GS 1,GS 2,GS 3,GS 4,Essay,Optional\nInterview=DAF Prep,Mock Interviews"]};
-const REV={n:"Practice & Revision",c:["Mock Tests","Previous Year Papers","Revision Notes","Weak Areas"].map(n=>({n,c:[]}))};
+M:["Mathematics·गणित",`Number System·संख्या पद्धति=Types of Numbers·संख्याओं के प्रकार[Natural·प्राकृत संख्या/Whole·पूर्ण संख्या/Prime·अभाज्य संख्या],HCF & LCM·म.स. एवं ल.स.,Divisibility·विभाज्यता,Simplification·सरलीकरण[BODMAS·बोडमास नियम/Surds & Indices·करणी एवं घातांक],Average·औसत,Ages·आयु
+Arithmetic·अंकगणित=Percentage·प्रतिशत,Ratio & Proportion·अनुपात एवं समानुपात,Profit & Loss·लाभ एवं हानि,Discount·छूट,Simple & Compound Interest·साधारण एवं चक्रवृद्धि ब्याज,Time & Work·समय एवं कार्य[Pipes & Cisterns·नल एवं टंकी],Time Speed Distance·समय चाल दूरी[Trains·रेलगाड़ी/Boats & Streams·नाव एवं धारा],Mixture & Alligation·मिश्रण,Partnership·साझेदारी
+Algebra·बीजगणित=Linear Equations·रैखिक समीकरण,Quadratic Equations·द्विघात समीकरण,Identities·सर्वसमिकाएँ,Inequalities·असमिकाएँ
+Geometry·ज्यामिति=Lines & Angles·रेखाएँ एवं कोण,Triangles·त्रिभुज[Congruence·सर्वांगसमता/Similarity·समरूपता/Centres·केंद्र],Circles·वृत्त,Quadrilaterals·चतुर्भुज
+Mensuration·क्षेत्रमिति=2D Shapes·द्विविमीय आकृतियाँ,3D Solids·त्रिविमीय ठोस
+Trigonometry·त्रिकोणमिति=Ratios & Identities·अनुपात एवं सर्वसमिकाएँ,Heights & Distances·ऊँचाई एवं दूरी
+Data Interpretation·आँकड़ा विश्लेषण=Tables·सारणी,Bar & Line Graph·दंड एवं रेखा आलेख,Pie Chart·पाई चार्ट,Permutation & Probability·क्रमचय एवं प्रायिकता`],
+R:["Reasoning·तर्कशक्ति",`Verbal·शाब्दिक=Series·श्रृंखला[Number Series·संख्या श्रृंखला/Letter Series·अक्षर श्रृंखला],Coding-Decoding·कोडिंग-डिकोडिंग,Analogy·सादृश्यता,Classification·वर्गीकरण,Blood Relations·रक्त संबंध,Direction Sense·दिशा ज्ञान,Ranking & Order·क्रम एवं रैंकिंग,Syllogism·न्याय निगमन,Clock & Calendar·घड़ी एवं कैलेंडर,Puzzles & Seating·पहेली एवं बैठक व्यवस्था,Statement & Conclusion·कथन एवं निष्कर्ष
+Non-Verbal·अशाब्दिक=Figure Series·आकृति श्रृंखला,Mirror & Water Image·दर्पण एवं जल प्रतिबिंब,Paper Folding·कागज़ मोड़ना,Embedded Figures·निहित आकृतियाँ,Cube & Dice·घन एवं पासा,Venn Diagram·वेन आरेख`],
+E:["English·अंग्रेज़ी",`Grammar·व्याकरण=Tenses·काल,Articles·आर्टिकल,Prepositions·पूर्वसर्ग,Subject-Verb Agreement·कर्ता-क्रिया अन्विति,Voice·वाच्य[Active Voice·कर्तृवाच्य/Passive Voice·कर्मवाच्य],Narration·कथन परिवर्तन,Error Spotting·त्रुटि पहचान
+Vocabulary·शब्दावली=Synonyms & Antonyms·पर्यायवाची एवं विलोम,One Word Substitution·एक शब्द प्रतिस्थापन,Idioms & Phrases·मुहावरे एवं वाक्यांश,Spelling·वर्तनी
+Comprehension·बोधगम्यता=Reading Passage·गद्यांश,Cloze Test·क्लोज़ टेस्ट,Para Jumbles·वाक्य क्रम,Sentence Improvement·वाक्य सुधार`],
+H:["Hindi·हिन्दी",`Grammar·व्याकरण=Sandhi·संधि,Samas·समास,Prefix & Suffix·उपसर्ग एवं प्रत्यय,Noun-Pronoun-Adjective·संज्ञा-सर्वनाम-विशेषण,Verb & Tense·क्रिया एवं काल,Ras-Chhand-Alankar·रस-छंद-अलंकार,Idioms & Proverbs·मुहावरे एवं लोकोक्तियाँ
+Vocabulary·शब्द ज्ञान=Synonyms·पर्यायवाची,Antonyms·विलोम,Multiple Meanings·अनेकार्थी,Correct Spelling·शुद्ध-अशुद्ध,One Word·एक शब्द
+Literature·साहित्य=History of Hindi Literature·हिन्दी साहित्य का इतिहास,Authors & Works·लेखक एवं रचनाएँ
+Comprehension & Letters·गद्यांश एवं पत्र=Unseen Passage·अपठित गद्यांश,Letter Writing·पत्र लेखन`],
+G:["General Knowledge·सामान्य ज्ञान",`History·इतिहास=Ancient·प्राचीन भारत[Indus Valley·सिंधु घाटी सभ्यता/Vedic Age·वैदिक काल/Mauryan Empire·मौर्य साम्राज्य/Gupta Empire·गुप्त साम्राज्य],Medieval·मध्यकालीन भारत[Delhi Sultanate·दिल्ली सल्तनत/Mughals·मुगल साम्राज्य/Bhakti & Sufi·भक्ति एवं सूफी आंदोलन],Modern·आधुनिक भारत[1857 Revolt·1857 का विद्रोह/Gandhi Era·गांधी युग/Freedom Movement·स्वतंत्रता आंदोलन],Art & Culture·कला एवं संस्कृति
+Geography·भूगोल=Solar System·सौरमंडल,Indian Physical·भारत का भौतिक भूगोल[Rivers·नदियाँ/Mountains·पर्वत/Soils·मिट्टियाँ],Climate·जलवायु,Resources·संसाधन,World Geography·विश्व भूगोल
+Polity·राजव्यवस्था=Constitution Making·संविधान निर्माण,Preamble·प्रस्तावना,Fundamental Rights & Duties·मौलिक अधिकार एवं कर्तव्य,DPSP·राज्य के नीति निदेशक तत्व,Parliament·संसद,President & PM·राष्ट्रपति एवं प्रधानमंत्री,Judiciary·न्यायपालिका,Amendments·संविधान संशोधन,Panchayati Raj·पंचायती राज
+Economy·अर्थव्यवस्था=Basic Concepts·मूल अवधारणाएँ,Planning & NITI Aayog·योजना एवं नीति आयोग,Banking & RBI·बैंकिंग एवं भारतीय रिज़र्व बैंक,Budget & Taxes·बजट एवं कर,Govt Schemes·सरकारी योजनाएँ
+Science·विज्ञान=Physics Basics·भौतिकी की मूल बातें,Chemistry Basics·रसायन की मूल बातें,Biology Basics·जीव विज्ञान की मूल बातें,Human Body & Diseases·मानव शरीर एवं रोग
+Current Affairs·समसामयिकी=National·राष्ट्रीय,International·अंतर्राष्ट्रीय,Sports·खेल,Awards·पुरस्कार,Books·पुस्तकें,Defence·रक्षा,Schemes·योजनाएँ`],
+C:["Chhattisgarh GK·छत्तीसगढ़ सामान्य ज्ञान",`CG History·छत्तीसगढ़ का इतिहास=Ancient Period·प्राचीन काल[Dakshin Kosal·दक्षिण कोसल/Sharabhpuriya·शरभपुरीय वंश/Somvanshi·सोमवंशी],Kalchuri & Nagvanshi·कलचुरि एवं नागवंशी,Maratha & British Rule·मराठा एवं ब्रिटिश शासन,Freedom Movement in CG·छत्तीसगढ़ में स्वतंत्रता आंदोलन,State Formation·राज्य निर्माण
+CG Geography·छत्तीसगढ़ का भूगोल=Location & Districts·स्थिति एवं जिले,Rivers·नदियाँ,Mountains & Plateaus·पर्वत एवं पठार,Soil·मिट्टी,Forest & Wildlife·वन एवं वन्यजीव,Climate·जलवायु,Minerals·खनिज,Irrigation & Power·सिंचाई एवं विद्युत
+CG Polity·छत्तीसगढ़ की राजव्यवस्था=Administration·प्रशासन,Panchayati Raj·पंचायती राज,Vidhan Sabha·विधानसभा,Govt Schemes·शासकीय योजनाएँ
+CG Culture·छत्तीसगढ़ की संस्कृति=Folk Dance·लोक नृत्य,Folk Songs·लोक गीत,Tribes·जनजातियाँ,Festivals·त्योहार,Handicraft·हस्तशिल्प,Tourist Places·पर्यटन स्थल,Language & Literature·भाषा एवं साहित्य
+CG Economy·छत्तीसगढ़ की अर्थव्यवस्था=Agriculture·कृषि,Industries·उद्योग,Budget & Plans·बजट एवं योजनाएँ`],
+K:["Computer·कंप्यूटर",`Basics·बुनियादी ज्ञान=Hardware·हार्डवेयर,Software·सॉफ्टवेयर,Memory & Storage·मेमोरी एवं भंडारण,Number System·संख्या पद्धति,Generations·कंप्यूटर की पीढ़ियाँ
+MS Office·एमएस ऑफिस=MS Word·एमएस वर्ड,MS Excel·एमएस एक्सेल,MS PowerPoint·एमएस पावरपॉइंट
+Internet & Security·इंटरनेट एवं सुरक्षा=Networking·नेटवर्किंग,Email·ईमेल,Cyber Security·साइबर सुरक्षा,Shortcut Keys·शॉर्टकट कुंजियाँ`],
+S:["General Science·सामान्य विज्ञान",`Physics·भौतिकी=Motion·गति,Force·बल,Work & Energy·कार्य एवं ऊर्जा,Light·प्रकाश,Sound·ध्वनि,Heat·ऊष्मा,Electricity·विद्युत,Magnetism·चुंबकत्व
+Chemistry·रसायन विज्ञान=Matter·पदार्थ,Acids & Bases·अम्ल एवं क्षार,Metals & Non-Metals·धातु एवं अधातु,Carbon·कार्बन,Periodic Table·आवर्त सारणी
+Biology·जीव विज्ञान=Cell·कोशिका,Plants·पौधे,Human Body·मानव शरीर,Diseases·रोग,Environment·पर्यावरण`],
+P:["Physics·भौतिकी",`Mechanics·यांत्रिकी=Units & Measurement·मात्रक एवं मापन,Motion·गति,Laws of Motion·गति के नियम,Work Power Energy·कार्य शक्ति ऊर्जा,Gravitation·गुरुत्वाकर्षण,Rotation·घूर्णन गति
+Heat·ऊष्मा=Thermometry·तापमिति,Thermodynamics·ऊष्मागतिकी,Kinetic Theory·गतिज सिद्धांत
+Optics & Waves·प्रकाशिकी एवं तरंगें=Ray Optics·किरण प्रकाशिकी,Wave Optics·तरंग प्रकाशिकी,Sound·ध्वनि
+Electricity & Magnetism·विद्युत एवं चुंबकत्व=Electrostatics·स्थिर वैद्युतिकी,Current Electricity·धारा विद्युत,Magnetism·चुंबकत्व,EMI & AC·विद्युत चुंबकीय प्रेरण एवं प्रत्यावर्ती धारा
+Modern Physics·आधुनिक भौतिकी=Atoms·परमाणु,Nuclei·नाभिक,Semiconductors·अर्धचालक`],
+Y:["Chemistry·रसायन विज्ञान",`Physical·भौतिक रसायन=Mole Concept·मोल अवधारणा,Atomic Structure·परमाणु संरचना,Thermodynamics·ऊष्मागतिकी,Equilibrium·साम्यावस्था,Electrochemistry·विद्युत रसायन
+Inorganic·अकार्बनिक रसायन=Periodic Table·आवर्त सारणी,Chemical Bonding·रासायनिक बंधन,Metals·धातुएँ,p-Block Elements·पी-ब्लॉक तत्व
+Organic·कार्बनिक रसायन=Nomenclature·नामकरण,Hydrocarbons·हाइड्रोकार्बन,Functional Groups·क्रियात्मक समूह,Biomolecules·जैव अणु`],
+B:["Biology·जीव विज्ञान",`Botany·वनस्पति विज्ञान=Cell·कोशिका,Plant Kingdom·पादप जगत,Morphology·आकारिकी,Photosynthesis·प्रकाश संश्लेषण,Genetics·आनुवंशिकी
+Zoology·प्राणि विज्ञान=Animal Kingdom·जंतु जगत,Human Physiology·मानव शरीर क्रिया विज्ञान,Reproduction·जनन,Evolution·जैव विकास,Ecology·पारिस्थितिकी`],
+T:["Teaching Aptitude·शिक्षण अभिक्षमता",`Child Development·बाल विकास=Growth & Development·वृद्धि एवं विकास,Piaget-Vygotsky-Kohlberg·पियाजे-वाइगोत्स्की-कोहलबर्ग,Inclusive Education·समावेशी शिक्षा,Learning Theories·अधिगम सिद्धांत
+Pedagogy·शिक्षाशास्त्र=Teaching Methods·शिक्षण विधियाँ,Evaluation·मूल्यांकन,TLM·शिक्षण अधिगम सामग्री,NEP 2020·राष्ट्रीय शिक्षा नीति 2020,RTE Act·शिक्षा का अधिकार अधिनियम
+Subject Pedagogy·विषय शिक्षण=Language·भाषा,Maths·गणित,EVS·पर्यावरण अध्ययन`],
+X:["Technical Subject·तकनीकी विषय",`Core Subject·मुख्य विषय=Fundamentals·मूल सिद्धांत,Core Theory·मुख्य सिद्धांत,Numericals·संख्यात्मक प्रश्न,Standards & Codes·मानक एवं कोड
+General Engineering·सामान्य अभियांत्रिकी=Engineering Mechanics·अभियांत्रिकी यांत्रिकी,Strength of Materials·पदार्थों की सामर्थ्य,Basic Electrical·मूल विद्युत,Drawing·रेखाचित्र
+Previous Papers·पिछले वर्षों के प्रश्न=Subject-wise PYQ·विषयवार प्रश्न,Topic Tests·टॉपिक टेस्ट`],
+A:["Agriculture·कृषि",["Agronomy·शस्य विज्ञान","Soil Science·मृदा विज्ञान","Horticulture·उद्यानिकी","Plant Protection·पादप संरक्षण","Agri Extension·कृषि प्रसार","Animal Husbandry·पशुपालन"].map(x=>x+"=Basics·मूल बातें,Advanced·उन्नत विषय").join("\n")],
+N:["Nursing·नर्सिंग",`Anatomy & Physiology·शरीर रचना एवं क्रिया विज्ञान=Body Systems·शारीरिक तंत्र,Cells & Tissues·कोशिका एवं ऊतक
+Fundamentals of Nursing·नर्सिंग के मूल सिद्धांत=Procedures·प्रक्रियाएँ,Ethics·नैतिकता
+Medical-Surgical·चिकित्सा-शल्य नर्सिंग=Disorders·विकार,Care Plans·देखभाल योजना
+Community Health·सामुदायिक स्वास्थ्य=Programmes·कार्यक्रम,Epidemiology·महामारी विज्ञान
+Pharmacology·औषध विज्ञान=Drug Classes·औषधि वर्ग,Dosage·मात्रा गणना
+Midwifery·प्रसूति विज्ञान=Antenatal·प्रसवपूर्व,Labour·प्रसव,Postnatal·प्रसवोत्तर`],
+F:["Banking & Finance·बैंकिंग एवं वित्त",`Banking·बैंकिंग=History of Banking·बैंकिंग का इतिहास,RBI Functions·आरबीआई के कार्य,Types of Banks·बैंकों के प्रकार,Payment Systems·भुगतान प्रणालियाँ
+Finance·वित्त=Budget·बजट,Taxes·कर,Insurance·बीमा,Financial Institutions·वित्तीय संस्थान,Markets·बाज़ार
+Banking Current Affairs·बैंकिंग समसामयिकी=Recent News·ताज़ा खबरें,Schemes·योजनाएँ`],
+L:["Law·विधि",`Constitution·संविधान=Fundamental Rights·मौलिक अधिकार,DPSP·नीति निदेशक तत्व,Judiciary·न्यायपालिका
+Criminal Law·दंड विधि=IPC/BNS·भारतीय दंड संहिता/बीएनएस,CrPC/BNSS·दंड प्रक्रिया संहिता/बीएनएसएस,Evidence Act/BSA·साक्ष्य अधिनियम/बीएसए
+Civil Law·सिविल विधि=CPC·सिविल प्रक्रिया संहिता,Contract Act·संविदा अधिनियम,Limitation Act·परिसीमा अधिनियम,Transfer of Property·संपत्ति अंतरण`],
+U:["UPSC Pattern·यूपीएससी पैटर्न",`Prelims·प्रारंभिक परीक्षा=GS Paper 1·सामान्य अध्ययन प्रश्नपत्र 1,CSAT·सीसैट[Comprehension·बोधगम्यता/Reasoning·तर्कशक्ति/Numeracy·संख्यात्मक योग्यता]
+Mains·मुख्य परीक्षा=GS 1·सामान्य अध्ययन 1,GS 2·सामान्य अध्ययन 2,GS 3·सामान्य अध्ययन 3,GS 4·सामान्य अध्ययन 4,Essay·निबंध,Optional·वैकल्पिक विषय
+Interview·साक्षात्कार=DAF Prep·डीएएफ तैयारी,Mock Interviews·मॉक इंटरव्यू`]};
+const REVS="Mock Tests·मॉक टेस्ट,Previous Year Papers·पिछले वर्षों के प्रश्नपत्र,Revision Notes·पुनरावृत्ति नोट्स,Weak Areas·कमज़ोर क्षेत्र";
+const Q={"10":["10th pass","10वीं उत्तीर्ण",1],"12":["12th pass","12वीं उत्तीर्ण",2],G:["Graduation","स्नातक",3],PG:["Post Graduation","स्नातकोत्तर",4],DIP:["Diploma","डिप्लोमा",2],BE:["BE / B.Tech","बीई / बी.टेक",3],DBE:["Diploma / BE","डिप्लोमा / बीई",2],LLB:["LLB","एलएलबी",3],PGN:["PG + NET/SET/PhD","स्नातकोत्तर + नेट/सेट/पीएचडी",4],G12C:["12th / Graduation + Computer","12वीं / स्नातक + कंप्यूटर",2],GC:["Graduation + Computer","स्नातक + कंप्यूटर",3],ST:["12th / Graduation + Steno speed","12वीं / स्नातक + आशुलिपि गति",2],BSC:["B.Sc (Chem / Food / Bio)","बी.एससी (रसायन / खाद्य / जैव)",3],PC:["10th / 12th (post-wise)","10वीं / 12वीं (पद अनुसार)",1],DAG:["Diploma / B.Sc Agriculture","डिप्लोमा / बी.एससी कृषि",2],TCH:["D.El.Ed / B.Ed / PG + TET","डी.एल.एड / बी.एड / स्नातकोत्तर + टेट",2],TETQ:["12th + D.El.Ed / Graduation + B.Ed","12वीं + डी.एल.एड / स्नातक + बी.एड",2],G12:["Graduation (SI) / 12th (Constable)","स्नातक (उप निरीक्षक) / 12वीं (आरक्षक)",2],FG:["12th (Guard) / Graduation (Forester)","12वीं (रक्षक) / स्नातक (वनपाल)",2],"12G":["12th / Graduation","12वीं / स्नातक",2],"12PCM":["12th (PCM)","12वीं (भौतिकी, रसायन, गणित)",2],"10MS":["10th (Maths & Science)","10वीं (गणित एवं विज्ञान)",1],PCX:["12th (PCM / PCB)","12वीं (पी.सी.एम. / पी.सी.बी.)",2],"12AG":["12th (PCM / PCB / Agri)","12वीं (पी.सी.एम. / पी.सी.बी. / कृषि)",2],G50:["Graduation (50%)","स्नातक (50%)",3],G60:["Graduation (60%)","स्नातक (60%)",3],BEDG:["B.Ed + Graduation","बी.एड + स्नातक",3],"12PCB":["12th (PCB)","12वीं (पी.सी.बी.)",2],BSCN:["B.Sc Nursing + experience","बी.एससी नर्सिंग + अनुभव",3],GNM:["GNM + 12th","जी.एन.एम. + 12वीं",2],GMATH:["Graduation with Maths","गणित सहित स्नातक",3],MAT:["Master's (Hindi/English)","स्नातकोत्तर (हिन्दी/अंग्रेज़ी)",4],ALL:["10th / 12th / Graduation","10वीं / 12वीं / स्नातक",1],DEPT:["Department employees","विभागीय कर्मचारी",2],"10I":["10th / ITI","10वीं / आईटीआई",1],"10ID":["10th + ITI / Diploma","10वीं + आईटीआई / डिप्लोमा",1],PARA:["Relevant diploma / degree","संबंधित डिप्लोमा / डिग्री",2],MIN:["Graduation / specific degree","स्नातक / विशेष डिग्री",3],IFQ:["Bachelor's (Science / Agri / Forestry / Engg)","स्नातक (विज्ञान / कृषि / वानिकी / इंजीनियरिंग)",3],CDSQ:["Graduation (Engg for INA/AFA)","स्नातक (नौसेना/वायुसेना अकादमी हेतु इंजीनियरिंग)",3],NDAQ:["12th (PCM for Air Force/Navy)","12वीं (वायुसेना/नौसेना हेतु पी.सी.एम.)",2],GEO:["M.Sc Geology / Geophysics","एम.एससी भूविज्ञान / भूभौतिकी",4],PGE:["PG Economics / Statistics","स्नातकोत्तर अर्थशास्त्र / सांख्यिकी",4],MBBS:["MBBS","एमबीबीएस",3],SPEC:["Relevant degree / experience","संबंधित डिग्री / अनुभव",3],GPG:["Graduation / PG","स्नातक / स्नातकोत्तर",3],AFQ:["Graduation (12th PCM for technical)","स्नातक (तकनीकी हेतु 12वीं पी.सी.एम.)",3],"1012":["10th / 12th","10वीं / 12वीं",1],"1012D":["10th / 12th / Diploma","10वीं / 12वीं / डिप्लोमा",1],DSC:["Diploma / B.Sc","डिप्लोमा / बी.एससी",2],BEMSC:["BE / M.Sc","बीई / एम.एससी",3],POST:["B.Ed / Graduate / PG (post-wise)","बी.एड / स्नातक / स्नातकोत्तर (पद अनुसार)",3],BEDQ:["B.Ed / Graduation","बी.एड / स्नातक",3],"10ME":["10th (Maths & English)","10वीं (गणित एवं अंग्रेज़ी)",1],PW:["As per post","पद अनुसार",1]};
 const D="G,C,M,R,H,E";
-const GR=[["CG Jobs",`CGPSC SSE (Dy. Collector/DSP)|Graduation|U,C,G,R,E
-CGPSC SES (Engineer)|BE/B.Tech|X,C,G
+const GR=[["CG Jobs","छ.ग. भर्ती","🏛️","#f97316","#ef4444",`CGPSC SSE (Dy. Collector/DSP)|G|U,C,G,R,E
+CGPSC SES Engineer|BE|X,C,G
 CGPSC Civil Judge|LLB|L,C,G,E
-CGPSC Asst. Prof. & Librarian|PG + NET/SET/PhD|X,T,G,C
-Vyapam Patwari|12th/Graduation + Computer|G,C,M,R,H,K
-Vyapam Revenue Inspector|Graduation|G,C,M,R,H,K
-Vyapam Hostel Superintendent|Graduation|G,C,R,H,T
-Vyapam ADEO|Graduation (as per ad)|G,C,M,R,H
-Vyapam Group 1|Graduation|${D}
-Vyapam Group 2 (SG1 & SG2)|Graduation|${D}
-Vyapam Group 3,4,5,6|10th/12th/Grad (per post)|G,C,M,R,H
-Vyapam AG-3 & DEO|Graduation + Computer|G,C,M,R,H,K
-Vyapam Stenographer|12th/Grad + Steno speed|G,C,H,E,K
-Vyapam Mandi Inspector/SI|Graduation|G,C,M,R,H
-Vyapam Food Inspector|B.Sc (Chem/Food/Bio)|G,C,S,R
-Vyapam Labour Inspector|Graduation|G,C,R,H,L
-Vyapam Amin/Canal Patwari|10th/12th + Survey (per ad)|G,C,M,R
-Vyapam Sub-Engineer|Diploma Civil/Elec/Mech|X,G,C
-Vyapam RAEO|Diploma/B.Sc Agriculture|A,G,C
-Vyapam Teacher (Lecturer/Teacher/Asst)|D.El.Ed/B.Ed/PG + TET|T,G,C,H,E
-CG TET|12th+D.El.Ed / Grad+B.Ed|T,H,E,M,S
-CG SET|PG 50%|G,C,T,R
-CG Police SI/Subedar/Platoon Cdr|Graduation|${D}
-CG Police Constable|12th pass|G,C,M,R,H
-CG Transport SI & Constable|Graduation (SI) / 12th|G,C,M,R,H
-CG Forest Guard & Forester|12th / Graduation|G,C,M,R,H,S
-CG Excise Constable|12th pass|G,C,M,R,H
-CG Jail Prahari|12th pass|G,C,M,R,H
-CG High Court AG-3 & Steno|Graduation + Computer/Steno|G,C,H,E,K`],
-["CG Entrance",`CG PET|12th PCM|P,Y,M
-CG PPT|10th (Maths & Science)|M,S
-CG PPHT|12th PCM/PCB|P,Y,B,M
-CG PAT|12th PCM/PCB/Agri|P,Y,B,M
-CG PVPT|12th PCB/PCM|P,Y,B
-CG Pre B.Ed|Graduation 50%|T,G,H,E,R
-CG Pre D.El.Ed|12th pass|T,G,H,M,R
-CG Pre BA/BSc B.Ed|12th pass|T,G,H,E,R
-CG Pre M.Ed|B.Ed + Graduation|T,G,R
-CG B.Sc Nursing|12th PCB|N,B,P,Y
-CG M.Sc Nursing|B.Sc Nursing + 1 yr exp|N
-CG Post Basic Nursing|GNM + 12th|N
-CG Pre MCA|Graduation with Maths|M,R,E,K`],
-["SSC",`SSC CGL|Graduation|M,R,G,E
-SSC CHSL|12th pass|M,R,G,E
-SSC MTS & Havaldar|10th pass|M,R,G,E
-SSC CPO|Graduation|M,R,G,E
-SSC GD Constable|10th pass|M,R,G,H
-SSC JE|Diploma/BE Civil-Mech-Elec|X,R,G
-SSC Steno Grade C & D|12th + Steno|R,G,E
-SSC JHT/CHT|Master's Hindi/English + Translation|H,E
-SSC Selection Post|10th/12th/Graduation|M,R,G,E
-SSC Delhi Police Constable|12th pass|M,R,G,K
-SSC LDCE (Dept.)|Dept. employees|M,R,G,E`],
-["Railway",`RRB NTPC Graduate|Graduation|M,R,G
-RRB NTPC Undergraduate|12th pass|M,R,G
-RRB Group D (Level-1)|10th / ITI|M,R,G,S
-RRB ALP|10th + ITI/Diploma|M,R,S,X
-RRB Technician|10th+ITI / Diploma|M,R,S,X
-RRB JE & DMS/CMA|Diploma/BE|X,G,R
-RRB Station Master|Graduation|M,R,G
-RRB Section Controller|Graduation|M,R,G
-RRB Paramedical|Diploma/Degree (relevant)|N,G,R
-RRB Ministerial & Isolated|Graduation/specific degree|G,R,E,H
-RPF Sub-Inspector|Graduation|M,R,G
-RPF Constable|10th pass|M,R,G
-RRB SSE|BE/B.Tech or Diploma|X,G,R`],
-["UPSC",`UPSC Civil Services (IAS/IPS)|Graduation|U,G,E
-UPSC IFoS|Bachelor's Sci/Agri/Forestry/Engg|U,G,S
-UPSC ESE/IES|BE/B.Tech|X,G
-UPSC CDS|Graduation (Engg for INA/AFA)|M,E,G
-UPSC NDA & NA|12th (PCM for AF/Navy)|M,G,E
-UPSC CAPF (AC)|Graduation|U,G,E
-UPSC Geo-Scientist|M.Sc Geology/Geophysics|S,G
-UPSC IES/ISS|PG Economics/Stats|X,G
+CGPSC Asst. Prof. & Librarian|PGN|X,T,G,C
+Vyapam Patwari|G12C|G,C,M,R,H,K
+Vyapam Revenue Inspector|G|G,C,M,R,H,K
+Vyapam Hostel Superintendent|G|G,C,R,H,T
+Vyapam ADEO|G|G,C,M,R,H
+Vyapam Group 1|G|${D}
+Vyapam Group 2|G|${D}
+Vyapam Group 3,4,5,6|PC|G,C,M,R,H
+Vyapam AG-3 & DEO|GC|G,C,M,R,H,K
+Vyapam Stenographer|ST|G,C,H,E,K
+Vyapam Mandi Inspector & SI|G|G,C,M,R,H
+Vyapam Food Inspector|BSC|G,C,S,R
+Vyapam Labour Inspector|G|G,C,R,H,L
+Vyapam Amin & Canal Patwari|PC|G,C,M,R
+Vyapam Sub-Engineer|DIP|X,G,C
+Vyapam RAEO|DAG|A,G,C
+Vyapam Teacher & Lecturer|TCH|T,G,C,H,E
+CG TET|TETQ|T,H,E,M,S
+CG SET|PG|G,C,T,R
+CG Police SI, Subedar & Platoon Cdr|G|${D}
+CG Police Constable|12|G,C,M,R,H
+CG Transport SI & Constable|G12|G,C,M,R,H
+CG Forest Guard & Forester|FG|G,C,M,R,H,S
+CG Excise Constable|12|G,C,M,R,H
+CG Jail Prahari|12|G,C,M,R,H
+CG High Court AG-3 & Steno|GC|G,C,H,E,K`],
+["CG Entrance","छ.ग. प्रवेश परीक्षा","🎯","#14b8a6","#0ea5e9",`CG PET|12PCM|P,Y,M
+CG PPT|10MS|M,S
+CG PPHT|PCX|P,Y,B,M
+CG PAT|12AG|P,Y,B,M
+CG PVPT|PCX|P,Y,B
+CG Pre B.Ed|G50|T,G,H,E,R
+CG Pre D.El.Ed|12|T,G,H,M,R
+CG Pre BA/BSc B.Ed|12|T,G,H,E,R
+CG Pre M.Ed|BEDG|T,G,R
+CG B.Sc Nursing|12PCB|N,B,P,Y
+CG M.Sc Nursing|BSCN|N
+CG Post Basic Nursing|GNM|N
+CG Pre MCA|GMATH|M,R,E,K`],
+["SSC","एसएससी","📝","#3b82f6","#6366f1",`SSC CGL|G|M,R,G,E
+SSC CHSL|12|M,R,G,E
+SSC MTS & Havaldar|10|M,R,G,E
+SSC CPO|G|M,R,G,E
+SSC GD Constable|10|M,R,G,H
+SSC JE|DBE|X,R,G
+SSC Stenographer Gr. C & D|12|R,G,E
+SSC JHT/CHT|MAT|H,E
+SSC Selection Post|ALL|M,R,G,E
+SSC Delhi Police Constable|12|M,R,G,K
+SSC LDCE|DEPT|M,R,G,E`],
+["Railway","रेलवे","🚆","#ef4444","#be185d",`RRB NTPC Graduate|G|M,R,G
+RRB NTPC Undergraduate|12|M,R,G
+RRB Group D|10I|M,R,G,S
+RRB ALP|10ID|M,R,S,X
+RRB Technician|10ID|M,R,S,X
+RRB JE|DBE|X,G,R
+RRB Station Master|G|M,R,G
+RRB Section Controller|G|M,R,G
+RRB Paramedical|PARA|N,G,R
+RRB Ministerial & Isolated|MIN|G,R,E,H
+RPF Sub-Inspector|G|M,R,G
+RPF Constable|10|M,R,G
+RRB SSE|DBE|X,G,R`],
+["UPSC","यूपीएससी","🇮🇳","#8b5cf6","#d946ef",`UPSC Civil Services (IAS/IPS)|G|U,G,E
+UPSC IFoS|IFQ|U,G,S
+UPSC ESE|BE|X,G
+UPSC CDS|CDSQ|M,E,G
+UPSC NDA & NA|NDAQ|M,G,E
+UPSC CAPF (AC)|G|U,G,E
+UPSC Geo-Scientist|GEO|S,G
+UPSC IES/ISS|PGE|X,G
 UPSC CMS|MBBS|B,G
-UPSC EPFO (EO/AO/APFC)|Graduation|G,M,R,E,L`],
-["Banking",`IBPS PO|Graduation|M,R,E,F
-IBPS Clerk|Graduation|M,R,E,F,K
-IBPS RRB (Scale I/II/III, OA)|Graduation|M,R,E,F,K
-IBPS SO|Degree in specialisation|X,E,F
-SBI PO|Graduation|M,R,E,F
-SBI Clerk (JA)|Graduation|M,R,E,F
-SBI SO|Relevant degree/exp|X,F,E
-RBI Grade B|Graduation 60%|M,R,E,F,G
-RBI Assistant|Graduation 50%|M,R,E,K
-NABARD Grade A/B|Graduation 60%|F,A,E,R
-SEBI Grade A|Graduation/PG|F,E,G,R
-LIC AAO & ADO|Graduation|M,R,E,F,G
-NIACL AO & Assistant|Graduation|M,R,E,F,G`],
-["Defence & Tech",`AFCAT|Graduation (12th PCM tech)|M,R,E,G
-IAF Agniveervayu|12th pass|M,E,P,R
-Navy SSR/MR (Agniveer)|10th/12th|M,S,G,R
-Army Agniveer|10th/12th|M,G,S,R
-Coast Guard Navik/Yantrik|10th/12th/Diploma|M,S,R,G
-CISF/CRPF/BSF/ITBP/SSB HC & Tradesman|10th/12th|M,R,G,H
-IB ACIO|Graduation|G,R,M,E
-IB SA/Executive & MTS|10th pass|G,R,M,E
-ISRO Scientist/Technical Asst|BE/Diploma|X,G
-DRDO CEPTAM|Diploma/B.Sc|X,G,R
-BARC OCES/DGFS|BE/M.Sc|X,S,G
-GATE (PSU)|BE/B.Tech|X,M,R,E`],
-["Teaching & Other",`CTET|12th+D.El.Ed / Grad+B.Ed|T,H,E,M,S
-KVS & NVS|B.Ed/Graduate/PG (per post)|T,G,E,H,R
-EMRS|B.Ed/Graduation|T,G,E,R
-India Post GDS|10th (Maths/English)|M,E,H
-FCI|Graduation|M,R,E,G
-ESIC (UDC/Steno/MTS/SSO)|12th/Graduation|M,R,E,G
-Supreme/High Court JCA|Graduation + Computer|E,G,K,R
-CSIR ASO & SO|Graduation|M,R,G,E
-NTA Central Univ./IGNOU/JNU/DU|As per post|G,T,E`]];
-const EX=[];GR.forEach(([g,t])=>t.split("\n").forEach(l=>{const[n,q,s]=l.split("|");EX.push({id:"e"+EX.length,n,q,s,g})}));
-const GN=["All","Started",...GR.map(x=>x[0]),"My Exams"];
+UPSC EPFO|G|G,M,R,E,L`],
+["Banking","बैंकिंग","🏦","#10b981","#047857",`IBPS PO|G|M,R,E,F
+IBPS Clerk|G|M,R,E,F,K
+IBPS RRB|G|M,R,E,F,K
+IBPS SO|SPEC|X,E,F
+SBI PO|G|M,R,E,F
+SBI Clerk|G|M,R,E,F
+SBI SO|SPEC|X,F,E
+RBI Grade B|G60|M,R,E,F,G
+RBI Assistant|G50|M,R,E,K
+NABARD Grade A/B|G60|F,A,E,R
+SEBI Grade A|GPG|F,E,G,R
+LIC AAO & ADO|G|M,R,E,F,G
+NIACL AO & Assistant|G|M,R,E,F,G`],
+["Defence & Tech","रक्षा एवं तकनीकी","🛡️","#64748b","#1e293b",`AFCAT|AFQ|M,R,E,G
+IAF Agniveervayu|12|M,E,P,R
+Navy Agniveer SSR/MR|1012|M,S,G,R
+Army Agniveer|1012|M,G,S,R
+Coast Guard Navik/Yantrik|1012D|M,S,R,G
+CAPF HC & Tradesman|1012|M,R,G,H
+IB ACIO|G|G,R,M,E
+IB SA & MTS|10|G,R,M,E
+ISRO Scientist/Technician|DBE|X,G
+DRDO CEPTAM|DSC|X,G,R
+BARC OCES/DGFS|BEMSC|X,S,G
+GATE|BE|X,M,R,E`],
+["Teaching & Other","शिक्षण एवं अन्य","🎓","#ec4899","#f59e0b",`CTET|TETQ|T,H,E,M,S
+KVS & NVS|POST|T,G,E,H,R
+EMRS|BEDQ|T,G,E,R
+India Post GDS|10ME|M,E,H
+FCI|G|M,R,E,G
+ESIC|12G|M,R,E,G
+SC/HC Junior Court Assistant|GC|E,G,K,R
+CSIR ASO & SO|G|M,R,G,E
+NTA Central University Jobs|PW|G,T,E`]];
+const GI={mine:{k:"mine",en:"My Exams",hi:"मेरी परीक्षाएँ",ic:"⭐",a1:"#0ea5e9",a2:"#6d5efc",i:0}};
+GR.forEach((g,i)=>GI[g[0]]={k:g[0],en:g[0],hi:g[1],ic:g[2],a1:g[3],a2:g[4],i});
+const HW={"CGPSC":"सीजीपीएससी","Dy. Collector":"डिप्टी कलेक्टर","Sub-Engineer":"उप अभियंता","Engineer":"इंजीनियर","Civil Judge":"सिविल जज","Asst. Prof.":"सहायक प्राध्यापक","Librarian":"ग्रंथपाल","Patwari":"पटवारी","Revenue Inspector":"राजस्व निरीक्षक","Hostel Superintendent":"छात्रावास अधीक्षक","Group":"समूह","Stenographer":"आशुलिपिक","Steno":"आशुलिपिक","Mandi":"मंडी","Sub-Inspector":"उप निरीक्षक","Inspector":"निरीक्षक","Food":"खाद्य","Labour":"श्रम","Amin":"अमीन","Canal":"नहर","Teacher":"शिक्षक","Lecturer":"व्याख्याता","Police":"पुलिस","Subedar":"सूबेदार","Platoon Cdr":"प्लाटून कमांडर","Constable":"आरक्षक","Transport":"परिवहन","Forest Guard":"वन रक्षक","Forester":"वनपाल","Excise":"आबकारी","Jail Prahari":"जेल प्रहरी","High Court":"उच्च न्यायालय","Pre":"प्री","Nursing":"नर्सिंग","Post Basic":"पोस्ट बेसिक","Havaldar":"हवलदार","Selection Post":"सिलेक्शन पोस्ट","Delhi":"दिल्ली","Gr.":"ग्रेड","Grade":"ग्रेड","Undergraduate":"12वीं स्तर","Graduate":"स्नातक","Technician":"तकनीशियन","Station Master":"स्टेशन मास्टर","Section Controller":"सेक्शन कंट्रोलर","Paramedical":"पैरामेडिकल","Ministerial":"मंत्रालयिक","Isolated":"पृथक","Civil Services":"सिविल सेवा","Geo-Scientist":"भू-वैज्ञानिक","Clerk":"लिपिक","Assistant":"सहायक","Scientist":"वैज्ञानिक","Agniveervayu":"अग्निवीरवायु","Agniveer":"अग्निवीर","Navy":"नौसेना","Army":"सेना","Coast Guard":"तटरक्षक","Navik":"नाविक","Yantrik":"यंत्रिक","Tradesman":"ट्रेड्समैन","India Post":"भारतीय डाक","Junior Court Assistant":"जूनियर कोर्ट असिस्टेंट","Central University Jobs":"केंद्रीय विश्वविद्यालय भर्ती","Vyapam":"व्यापम"};
+const HK=Object.keys(HW).sort((a,b)=>b.length-a.length);
+const hn=s=>{s=s.replace(/\bCG\b/g,"छ.ग.");HK.forEach(k=>s=s.split(k).join(HW[k]));return s.replace(/ & /g," एवं ")};
+const EX=[];GR.forEach(g=>g[5].split("\n").forEach(l=>{const[n,q,s]=l.split("|");EX.push({id:"e"+EX.length,n,hn:hn(n),q,s,g:g[0]})}));
+const TX=`app|CG Exam Prep|सीजी परीक्षा तैयारी
+tag|Syllabus tracker for 110 exams|110 परीक्षाओं का सिलेबस ट्रैकर
+hey|Keep going!|लगे रहिए!
+dash|Your prep dashboard|आपका तैयारी डैशबोर्ड
+streak|day streak|दिन की स्ट्रीक
+exs|Exams started|परीक्षाएँ शुरू
+td|Topics done|टॉपिक पूरे
+goal|Today's goal|आज का लक्ष्य
+search|Search exams…|परीक्षा खोजें…
+all|All|सभी
+new|Not started|शुरू नहीं
+prog|In progress|जारी
+done|Completed|पूर्ण
+pin|Pinned|पिन की गई
+el0|Any qualification|कोई भी योग्यता
+el1|10th pass|10वीं पास
+el2|12th pass|12वीं पास
+el3|Graduate|स्नातक
+el4|Post Graduate|स्नातकोत्तर
+so0|Default order|डिफ़ॉल्ट क्रम
+so1|A–Z|वर्णानुक्रम
+so2|Progress high→low|प्रगति अधिक→कम
+so3|Progress low→high|प्रगति कम→अधिक
+none|No exams found|कोई परीक्षा नहीं मिली
+tp|topics|टॉपिक
+cont|Continue where you left off|जहाँ छोड़ा था वहीं से जारी रखें
+home|Home|होम
+stats|Progress|प्रगति
+set|Settings|सेटिंग्स
+elig|Eligibility|योग्यता
+date|Exam date|परीक्षा तिथि
+setd|Set exam date|परीक्षा तिथि चुनें
+left|days left|दिन शेष
+over|Exam date passed|तिथि बीत चुकी
+exp|Expand|खोलें
+col|Collapse|बंद करें
+hide|Hide done|पूर्ण छिपाएँ
+add|Add topic|टॉपिक जोड़ें
+sin|Search topics…|टॉपिक खोजें…
+reset|Reset progress|प्रगति रीसेट करें
+del|Delete exam|परीक्षा हटाएँ
+lang|Language|भाषा
+theme|Theme|थीम
+tha|Auto|ऑटो
+thl|Light|लाइट
+thd|Dark|डार्क
+thm|AMOLED|एमोलेड
+gset|Daily goal (topics)|दैनिक लक्ष्य (टॉपिक)
+bk|Backup & Restore|बैकअप एवं रीस्टोर
+newex|Add custom exam|नई परीक्षा जोड़ें
+inst|Install app|ऐप इंस्टॉल करें
+rall|Reset everything|सब कुछ रीसेट करें
+cancel|Cancel|रद्द करें
+save|Save|सहेजें
+addph|One per line or comma-separated|हर लाइन या कॉमा से अलग करके लिखें
+nname|Exam name|परीक्षा का नाम
+nq|Qualification|योग्यता
+nsub|Subjects (optional, comma-separated)|विषय (वैकल्पिक, कॉमा से अलग)
+copy|Copy|कॉपी
+rest|Restore|रीस्टोर
+sure|Are you sure?|क्या आप निश्चित हैं?
+sure2|This cannot be undone.|इसे वापस नहीं किया जा सकता।
+bkn|Copy this text to keep a backup. Paste an old backup here and tap Restore.|बैकअप के लिए यह टेक्स्ट कॉपी करके रखें। पुराना बैकअप यहाँ पेस्ट करके रीस्टोर दबाएँ।
+instn|Chrome: menu ⋮ → Install app / Add to Home screen. iPhone Safari: Share → Add to Home Screen.|क्रोम: मेन्यू ⋮ → ऐप इंस्टॉल करें / होम स्क्रीन पर जोड़ें। आईफ़ोन सफारी: शेयर → होम स्क्रीन पर जोड़ें।
+last7|Last 7 days|पिछले 7 दिन
+bycat|Progress by category|श्रेणी के अनुसार प्रगति
+ach|Achievements|उपलब्धियाँ
+sub|Subject complete! 🎉|विषय पूर्ण! 🎉
+exd|Exam complete! 🏆|परीक्षा पूर्ण! 🏆
+copied|Copied|कॉपी हो गया
+bad|Invalid backup|अमान्य बैकअप
+mine|Custom|कस्टम
+ps|Practice & Revision|अभ्यास एवं पुनरावृत्ति
+tops|Total topics done|कुल पूरे टॉपिक
+excn|Exams completed|पूर्ण परीक्षाएँ
+bst|Best streak ever starts today|आज से नई स्ट्रीक शुरू करें`;
+const T={};TX.split("\n").forEach(l=>{const[k,e,h]=l.split("|");T[k]=[e,h]});
+const BG=[["🌱","First topic","पहला टॉपिक",s=>s.D>=1],["🔥","3-day streak","3 दिन की स्ट्रीक",s=>s.st>=3],["⚡","25 topics","25 टॉपिक",s=>s.D>=25],["💯","100 topics","100 टॉपिक",s=>s.D>=100],["🏆","Exam completed","परीक्षा पूर्ण",s=>s.dn>0],["⭐","Pinned an exam","परीक्षा पिन की",s=>s.pn>0],["🎯","Daily goal hit","आज का लक्ष्य पूरा",s=>s.td>=s.goal]];
 let S;try{S=JSON.parse(localStorage.getItem("cgprep")||"")}catch(e){}
-S=Object.assign({d:{},a:{},x:[],o:{},th:""},S||{});
+S=Object.assign({d:{},a:{},x:[],o:{},th:"",l:"en",goal:5,h:{},f:{},t:{},r:""},S||{});
 const save=()=>{try{localStorage.setItem("cgprep",JSON.stringify(S))}catch(e){}};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $=id=>document.getElementById(id);
-function theme(){S.th?document.documentElement.setAttribute("data-theme",S.th):document.documentElement.removeAttribute("data-theme")}theme();
-function parse(t){return t.split("\n").map(l=>{const[n,r]=l.split("=");return{n,c:(r||"").split(",").filter(Boolean).map(s=>{const m=s.match(/^([^\[]+)(?:\[(.*)\])?$/);return{n:m[1],c:m[2]?m[2].split("/").map(x=>({n:x,c:[]})):[]}})}})}
-const PC={};const sub=k=>PC[k]||(PC[k]={n:SUB[k][0],c:parse(SUB[k][1])});
-const all=()=>EX.concat(S.x.map(x=>({...x,g:"My Exams"})));
+const $=id=>document.getElementById(id),hi=()=>S.l=="hi",t=k=>T[k][hi()?1:0],esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LB=n=>hi()?n.h:n.e,nm=s=>{const[e,h]=s.split("·");return{e:e.trim(),h:(h||e).trim()}},mk=s=>({...nm(s),c:[]});
+function setTheme(){S.th?document.documentElement.setAttribute("data-theme",S.th):document.documentElement.removeAttribute("data-theme");document.documentElement.lang=S.l}setTheme();
+function parse(x){return x.split("\n").map(l=>{const[a,r]=l.split("=");return{...nm(a),c:(r||"").split(",").filter(Boolean).map(s=>{const m=s.match(/^([^\[]+)(?:\[(.*)\])?$/);return{...nm(m[1]),c:m[2]?m[2].split("/").map(mk):[]}})}})}
+const PC={},sub=k=>PC[k]||(PC[k]={...nm(SUB[k][0]),c:parse(SUB[k][1])});
+const REV={...nm("Practice & Revision·अभ्यास एवं पुनरावृत्ति"),c:REVS.split(",").map(mk)};
+const all=()=>EX.concat(S.x.map(x=>({...x,g:"mine"})));
 const root=e=>({n:e.n,c:[...(e.s||"").split(",").filter(k=>SUB[k]).map(sub),REV]});
-const kids=(n,k)=>[...n.c.map(c=>[c,k+"›"+c.n,0]),...(S.a[k]||[]).map(c=>[{n:c,c:[]},k+"›"+c,1])];
-function cnt(n,k){const ks=kids(n,k);if(!ks.length)return[S.d[k]?1:0,1];let d=0,t=0;ks.forEach(([c,kk])=>{const r=cnt(c,kk);d+=r[0];t+=r[1]});return[d,t]}
-function setAll(n,k,v){const ks=kids(n,k);if(!ks.length){v?S.d[k]=1:delete S.d[k]}else ks.forEach(([c,kk])=>setAll(c,kk,v))}
-let V={ex:null,q:"",g:"All"},M={};
-function ask(title,fields,ok,cb,note){
- $("md").innerHTML=`<div class="md"><div class="bx"><h3>${esc(title)}</h3>${note?`<div class="sm">${note}</div>`:""}${fields.map(f=>f.t=="s"?`<select id="f_${f.id}">${f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`:f.t=="a"?`<textarea id="f_${f.id}" rows="${f.r||4}" placeholder="${esc(f.p||"")}">${esc(f.v||"")}</textarea>`:`<input id="f_${f.id}" placeholder="${esc(f.p||"")}">`).join("")}<div class="row" style="margin-top:12px"><button data-m="x">Cancel</button>${ok?`<button class="pr" data-m="ok">${ok}</button>`:""}</div></div></div>`;
- ask.cb=()=>{const v={};fields.forEach(f=>v[f.id]=$("f_"+f.id).value.trim());close();cb&&cb(v)};
- const f=document.querySelector("#md input,#md textarea");f&&f.id!="f_bk"&&f.focus()}
-const close=()=>$("md").innerHTML="";
-const split=s=>s.split(/[\n,]/).map(x=>x.replace(/[›]/g,"").trim()).filter(Boolean);
-function render(){V.ex?exam():home()}
+const kids=(n,k)=>[...n.c.map(c=>[c,k+"›"+c.e,0]),...(S.a[k]||[]).map(c=>[{e:c,h:c,c:[]},k+"›"+c,1])];
+function cnt(n,k){const ks=kids(n,k);if(!ks.length)return[S.d[k]?1:0,1];let d=0,tt=0;ks.forEach(([c,kk])=>{const r=cnt(c,kk);d+=r[0];tt+=r[1]});return[d,tt]}
+function setAll(n,k,v){const ks=kids(n,k);if(!ks.length){const w=!!S.d[k];v?S.d[k]=1:delete S.d[k];return v==w?0:v?1:-1}return ks.reduce((a,[c,kk])=>a+setAll(c,kk,v),0)}
+const qq=e=>Q[e.q]||[e.q,e.q,1],ql=e=>qq(e)[hi()?1:0],en=e=>hi()?(e.hn||e.n):e.n;
+const dk=d=>d.toLocaleDateString("en-CA"),today=()=>dk(new Date());
+function streak(){let n=0,d=new Date();if(!(S.h[dk(d)]>0))d.setDate(d.getDate()-1);while(S.h[dk(d)]>0){n++;d.setDate(d.getDate()-1)}return n}
+const week=()=>[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{n:S.h[dk(d)]||0,w:d.toLocaleDateString(hi()?"hi-IN":"en-IN",{weekday:"short"})}});
+const ring=(p,s,w,lb)=>{const r=(s-w)/2,C=+(2*Math.PI*r).toFixed(1),c=s/2;return`<svg class="rg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle class="rt" cx="${c}" cy="${c}" r="${r}" fill="none" stroke-width="${w}"/><circle class="rp" cx="${c}" cy="${c}" r="${r}" fill="none" stroke-width="${w}" stroke-linecap="round" transform="rotate(-90 ${c} ${c})" style="--c:${C};stroke-dasharray:${C};stroke-dashoffset:${(C*(1-p)).toFixed(1)}"/>${lb!=null?`<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" class="rtx" font-size="${Math.round(s*.25)}">${lb}</text>`:""}</svg>`};
+let V={ex:null,tab:"home",g:"All",s:"all",el:0,so:0,vw:"grid",q:"",eq:"",hd:0},M={};
+function stats(){const L=all().map(e=>{const[d,n]=cnt(root(e),e.id);return{e,d,n}});return{L,D:L.reduce((a,x)=>a+x.d,0),dn:L.filter(x=>x.n&&x.d==x.n).length,pn:Object.keys(S.f).length,st:streak(),td:S.h[today()]||0,goal:S.goal}}
+function nav(){$("nv").innerHTML=`<div>${[["home","🏠"],["stats","📊"],["set","⚙️"]].map(([k,i])=>`<button data-a="tab" data-v="${k}" class="${!V.ex&&V.tab==k||V.ex&&k=="home"?"on":""}"><b>${i}</b>${t(k=="home"?"home":k)}</button>`).join("")}</div>`}
+function head(){return`<div class="hd"><div class="w"><div class="hb"><div class="lg">📚</div><div class="tt"><b>${t("app")}</b><small>${t("tag")}</small></div><button class="ib2" data-a="lang">${hi()?"EN":"हिं"}</button><button class="ib2" data-a="th">${{"":"🌓",light:"☀️",dark:"🌙",amoled:"⚫"}[S.th]}</button></div>`}
+function render(){setTheme();M={};(V.ex?exam:V.tab=="stats"?statsPg:V.tab=="set"?settings:home)();nav()}
 function home(){
- const L=all().map(e=>{const[d,t]=cnt(root(e),e.id);return{e,d,t}});
- const st=L.filter(x=>x.d>0),D=st.reduce((a,x)=>a+x.d,0),T=st.reduce((a,x)=>a+x.t,0),p=T?Math.round(D/T*100):0;
- $("app").innerHTML=`<div class="hd"><div class="top"><h1>📚 CG Exam Prep</h1><button data-a="menu">⋮ Menu</button></div><input id="q" placeholder="Exam khojein… (SSC, Patwari, PET)" value="${esc(V.q)}"><div class="chips">${GN.map(g=>`<button data-g="${esc(g)}" class="${V.g==g?"on":""}">${g}</button>`).join("")}</div></div><div class="sum"><b>${st.length} exam started</b> • ${D}/${T} topics done<div class="bar"><i style="width:${p}%"></i></div>${p}% overall</div><div class="grid" id="lst"></div>`;
+ const s=stats(),L=s.L,st=L.filter(x=>x.d>0),tp=st.reduce((a,x)=>a+x.n,0),p=tp?s.D/tp:0,wk=week(),mx=Math.max(1,...wk.map(x=>x.n)),last=S.r&&L.find(x=>x.e.id==S.r&&x.d>=0);
+ const gl=[{k:"All",en:t("all"),hi:t("all"),ic:"✨"},...GR.map(g=>GI[g[0]]),...(S.x.length?[GI.mine]:[])];
+ $("app").innerHTML=head()+`<input id="q" placeholder="${t("search")}" value="${esc(V.q)}" style="margin-bottom:10px"></div></div>
+ <section class="hero"><div class="hr"><div><span class="pill">🔥 ${s.st} ${t("streak")}</span><h2>${t("dash")}</h2><small style="color:rgba(255,255,255,.85)">${t("hey")}</small></div>${ring(p,96,9,Math.round(p*100)+"%")}</div>
+ <div class="stg"><div><b>${st.length}</b><small>${t("exs")}</small></div><div><b>${s.D}</b><small>${t("td")}</small></div><div><b>${s.td}/${s.goal}</b><small>${t("goal")}</small></div></div>
+ <div class="wk">${wk.map(x=>`<i><u style="--h:${x.n/mx*100}%"></u><s>${x.w}</s></i>`).join("")}</div></section>
+ ${last?(g=>`<div class="cont" style="--a1:${g.a1}" data-a="open" data-k="${last.e.id}">${ring(last.n?last.d/last.n:0,48,5,Math.round(last.n?last.d/last.n*100:0)+"")}<div><small>▶ ${t("cont")}</small><b>${esc(en(last.e))}</b></div></div>`)(GI[last.e.g]):""}
+ <div class="fl">${gl.map(g=>`<button data-a="grp" data-v="${g.k}" class="${V.g==g.k?"on":""}" style="--a1:${g.a1||"#6d5efc"};--a2:${g.a2||"#b05cff"}">${g.ic} ${hi()?g.hi:g.en}</button>`).join("")}</div>
+ <div class="fl">${[["all","all"],["new","new"],["prog","prog"],["done","done"],["pin","pin"]].map(([k,l])=>`<button data-a="stt" data-v="${k}" class="${V.s==k?"on":""}">${t(l)}</button>`).join("")}</div>
+ <div class="sel"><select data-sel="el">${[0,1,2,3,4].map(i=>`<option value="${i}" ${V.el==i?"selected":""}>🎓 ${t("el"+i)}</option>`).join("")}</select><select data-sel="so">${[0,1,2,3].map(i=>`<option value="${i}" ${V.so==i?"selected":""}>${t("so"+i)}</option>`).join("")}</select><button data-a="vw" data-v="${V.vw=="grid"?"ls":"grid"}">${V.vw=="grid"?"☰":"▦"}</button></div>
+ <div class="grid ${V.vw=="ls"?"ls":""}" id="lst"></div>`;
  $("q").oninput=e=>{V.q=e.target.value;lst(L)};lst(L)}
 function lst(L){
- const q=V.q.toLowerCase(),r=L.filter(x=>(V.g=="All"||(V.g=="Started"?x.d>0:x.e.g==V.g))&&(x.e.n+" "+x.e.q).toLowerCase().includes(q));
- $("lst").innerHTML=r.map(({e,d,t})=>{const p=Math.round(d/t*100);return`<div class="card" data-a="open" data-k="${esc(e.id)}"><b>${esc(e.n)}</b><small>🎓 ${esc(e.q)}</small><div class="bar"><i style="width:${p}%"></i></div><small>${d}/${t} • ${p}%</small></div>`}).join("")||`<div class="sm" style="padding:20px">Koi exam nahi mila. Menu se naya exam jodein.</div>`}
+ const q=V.q.toLowerCase();let r=L.filter(x=>{const e=x.e,m=qq(e)[2];return(V.g=="All"||e.g==V.g)&&(!V.el||(e.g=="mine"?1:m)<=V.el)&&(V.s=="all"||(V.s=="new"?x.d==0:V.s=="prog"?x.d>0&&x.d<x.n:V.s=="done"?x.n&&x.d==x.n:!!S.f[e.id]))&&(e.n+" "+(e.hn||"")+" "+qq(e)[0]+" "+qq(e)[1]).toLowerCase().includes(q)});
+ if(V.so==1)r.sort((a,b)=>en(a.e).localeCompare(en(b.e),hi()?"hi":"en"));else if(V.so>1)r.sort((a,b)=>V.so==2?b.d/b.n-a.d/a.n:a.d/a.n-b.d/b.n);
+ r.sort((a,b)=>!!S.f[b.e.id]-!!S.f[a.e.id]);
+ $("lst").innerHTML=r.map(({e,d,n},i)=>{const g=GI[e.g]||GI.mine,p=n?d/n:0,ss=(e.s||"").split(",").filter(k=>SUB[k]);
+ return`<div class="cd c${g.i%3}" style="--a1:${g.a1};--a2:${g.a2};--i:${Math.min(i,14)}" data-a="open" data-k="${e.id}"><div class="ct"><span class="ic">${g.ic}</span><span class="gp">${hi()?g.hi:g.en}</span><button class="pin ${S.f[e.id]?"on":""}" data-a="pin" data-k="${e.id}">★</button></div><div class="cbd"><h3>${esc(en(e))}</h3><span class="ql">🎓 ${esc(ql(e))}</span><div class="chs">${ss.slice(0,3).map(k=>`<i>${esc(LB(sub(k)))}</i>`).join("")}${ss.length>3?`<i>+${ss.length-3}</i>`:""}</div></div><div class="cf">${ring(p,48,5)}<div><b>${Math.round(p*100)}%</b><br><small>${d}/${n} ${t("tp")}</small></div></div></div>`}).join("")||`<div class="sm" style="padding:30px;text-align:center;grid-column:1/-1">🔍 ${t("none")}</div>`}
+const mt=(n,k)=>{if(!V.eq)return true;const q=V.eq.toLowerCase();return(n.e+n.h).toLowerCase().includes(q)||kids(n,k).some(([c,kk])=>mt(c,kk))};
 function row(n,k,u,dep){
- M[k]=n;const ks=kids(n,k),[d,t]=cnt(n,k),op=S.o[k],full=d==t;
- let h=`<div class="r ${full?"dn":""}" style="padding-left:${dep*14+4}px"><span class="ar" data-a="tg" data-k="${esc(k)}">${ks.length?(op?"▾":"▸"):""}</span><span class="cb ${full?"on":d?"part":""}" role="checkbox" data-a="ck" data-k="${esc(k)}">${full?"✓":d?"–":""}</span><span class="nm" data-a="${ks.length?"tg":"ck"}" data-k="${esc(k)}">${esc(n.n)}</span>${ks.length?`<em>${d}/${t}</em>`:""}<span class="ib" data-a="ad" data-k="${esc(k)}">＋</span>${u?`<span class="ib" data-a="del" data-k="${esc(k)}">✕</span>`:""}</div>`;
+ if(!mt(n,k))return"";M[k]=n;const ks=kids(n,k),[d,tt]=cnt(n,k),full=d==tt;if(V.hd&&full)return"";const op=V.eq||S.o[k];
+ let h=`<div class="r ${full?"dn":""}" style="padding-left:${dep*14+4}px"><span class="ar" data-a="tg" data-k="${esc(k)}">${ks.length?(op?"▾":"▸"):""}</span><span class="cb ${full?"on":d?"part":""}" role="checkbox" data-a="ck" data-k="${esc(k)}">${full?"✓":d?"–":""}</span><span class="nm" data-a="${ks.length?"tg":"ck"}" data-k="${esc(k)}">${esc(LB(n))}</span>${ks.length?`<em>${d}/${tt}</em>`:""}<span class="ib" data-a="ad" data-k="${esc(k)}">＋</span>${u?`<span class="ib" data-a="del" data-k="${esc(k)}">✕</span>`:""}</div>`;
  if(op)ks.forEach(([c,kk,uu])=>h+=row(c,kk,uu,dep+1));return h}
 function exam(){
  const e=all().find(x=>x.id==V.ex);if(!e){V.ex=null;return home()}
- const r=root(e),[d,t]=cnt(r,e.id),p=Math.round(d/t*100);M={};M[e.id]=r;
- $("app").innerHTML=`<div class="hd"><div class="top"><button data-a="back">←</button><h1>${esc(e.n)}</h1><button data-a="menu">⋮</button></div><div class="sm" style="margin-top:6px">🎓 ${esc(e.q)}</div><div class="bar"><i style="width:${p}%"></i></div><div class="sm">${d}/${t} topics • ${p}%</div><div class="row" style="display:flex;gap:6px;margin-top:6px"><button data-a="ad" data-k="${esc(e.id)}">＋ Subject/Topic</button><button data-a="all" data-v="1">▾ Sab kholein</button><button data-a="all" data-v="0">▸ Band</button></div></div><div class="tree">${kids(r,e.id).map(([c,k,u])=>row(c,k,u,0)).join("")}</div>`}
+ const r=root(e),[d,tt]=cnt(r,e.id),p=tt?d/tt:0,g=GI[e.g]||GI.mine,dt=S.t[e.id],dl=dt?Math.ceil((new Date(dt+"T00:00:00")-new Date())/864e5):null;M[e.id]=r;
+ const secs=kids(r,e.id).map(([n,k,u],i)=>{if(!mt(n,k))return"";M[k]=n;const[sd,st]=cnt(n,k),op=V.eq||S.o[k],sp=st?sd/st:0;if(V.hd&&sd==st)return"";
+  return`<section class="sc" style="animation-delay:${i*50}ms"><div class="sh" data-a="tg" data-k="${esc(k)}">${ring(sp,40,4,Math.round(sp*100))}<div class="sn">${esc(LB(n))}<small class="sm">${sd}/${st} ${t("tp")}</small></div><span class="cb ${sd==st?"on":sd?"part":""}" data-a="ck" data-k="${esc(k)}">${sd==st?"✓":sd?"–":""}</span><span class="ib" data-a="ad" data-k="${esc(k)}">＋</span>${u?`<span class="ib" data-a="del" data-k="${esc(k)}">✕</span>`:""}<span class="ar">${op?"▾":"▸"}</span></div>${op?`<div class="sb">${kids(n,k).map(([c,kk,uu])=>row(c,kk,uu,0)).join("")}</div>`:""}</section>`}).join("");
+ $("app").innerHTML=head()+`</div></div><div class="eh" style="--a1:${g.a1};--a2:${g.a2}"><div class="r1"><button data-a="back">←</button><div class="ia"><button class="pin ${S.f[e.id]?"on":""}" data-a="pin" data-k="${e.id}">★</button><button data-a="date">📅</button><button data-a="rex">↺</button>${e.g=="mine"?`<button data-a="dex">🗑</button>`:""}</div></div><div class="r2"><div><small>${g.ic} ${hi()?g.hi:g.en}</small><h1>${esc(en(e))}</h1><span class="pill">🎓 ${esc(ql(e))}</span> <span class="pill">📅 ${dt?(dl>=0?dl+" "+t("left"):t("over")):t("setd")}</span></div>${ring(p,92,9,Math.round(p*100)+"%")}</div></div>
+ <div class="tb" style="--a1:${g.a1}"><input id="eq" placeholder="${t("sin")}" value="${esc(V.eq)}"><button data-a="hide">${V.hd?"✓ ":""}${t("hide")}</button><button data-a="expall" data-v="1">▾ ${t("exp")}</button><button data-a="expall" data-v="0">▸ ${t("col")}</button><button class="pr" data-a="ad" data-k="${e.id}">＋ ${t("add")}</button></div><div style="--a1:${g.a1};--a2:${g.a2}">${secs}</div>`;
+ $("eq").onchange=ev=>{V.eq=ev.target.value.trim();exam()}}
+function statsPg(){
+ const s=stats(),wk=week(),mx=Math.max(1,...wk.map(x=>x.n));
+ const gp=GR.map(g=>{const l=s.L.filter(x=>x.e.g==g[0]),d=l.reduce((a,x)=>a+x.d,0),n=l.reduce((a,x)=>a+x.n,0);return`<div class="gb" style="--a1:${g[3]};--a2:${g[4]}"><div style="display:flex;justify-content:space-between"><span>${g[2]} ${hi()?g[1]:g[0]}</span><small class="sm">${d}/${n}</small></div><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div></div>`}).join("");
+ $("app").innerHTML=head()+`</div></div><section class="hero"><div class="stg"><div><b>${s.D}</b><small>${t("tops")}</small></div><div><b>🔥${s.st}</b><small>${t("streak")}</small></div><div><b>${s.dn}</b><small>${t("excn")}</small></div></div><div class="wk" style="height:90px">${wk.map(x=>`<i><b style="font-size:11px">${x.n}</b><u style="--h:${x.n/mx*100}%"></u><s>${x.w}</s></i>`).join("")}</div></section>
+ <div class="cardx"><h3>📈 ${t("bycat")}</h3>${gp}</div><div class="cardx"><h3>🏅 ${t("ach")}</h3><div class="bd">${BG.map(b=>`<div class="${b[3](s)?"":"lk"}"><b>${b[0]}</b>${hi()?b[2]:b[1]}</div>`).join("")}</div></div>`}
+function settings(){
+ $("app").innerHTML=head()+`</div></div><div class="set"><div class="cardx"><h3>🌐 ${t("lang")}</h3><div class="seg"><button data-a="lg" data-v="en" class="${!hi()?"on":""}">English</button><button data-a="lg" data-v="hi" class="${hi()?"on":""}">हिन्दी</button></div></div>
+ <div class="cardx"><h3>🎨 ${t("theme")}</h3><div class="seg">${[["","tha"],["light","thl"],["dark","thd"],["amoled","thm"]].map(([v,l])=>`<button data-a="th" data-v="${v}" data-x="1" class="${S.th==v?"on":""}">${t(l)}</button>`).join("")}</div></div>
+ <div class="cardx"><h3>🎯 ${t("gset")}</h3><div class="seg"><button data-a="goal" data-v="-1">−</button><button style="flex:2;font-weight:700">${S.goal}</button><button data-a="goal" data-v="1">＋</button></div></div>
+ <div class="cardx"><button class="f" data-a="newex">➕ ${t("newex")}</button><button class="f" data-a="bk">💾 ${t("bk")}</button><button class="f" data-a="inst">📲 ${t("inst")}</button><button class="f" data-a="rall" style="color:#ef4444">⚠ ${t("rall")}</button></div></div>`}
+function ask(title,fields,ok,cb,note){
+ $("md").innerHTML=`<div class="md"><div class="bx"><h3>${esc(title)}</h3>${note?`<div class="sm">${esc(note)}</div>`:""}${fields.map(f=>f.t=="a"?`<textarea id="f_${f.id}" rows="${f.r||4}" placeholder="${esc(f.p||"")}">${esc(f.v||"")}</textarea>`:`<input id="f_${f.id}" type="${f.t=="d"?"date":"text"}" value="${esc(f.v||"")}" placeholder="${esc(f.p||"")}">`).join("")}<div class="row"><button data-m="x">${t("cancel")}</button>${ok?`<button class="pr" data-m="ok">${ok}</button>`:""}</div></div></div>`;
+ ask.cb=()=>{const v={};fields.forEach(f=>v[f.id]=$("f_"+f.id).value.trim());close();cb&&cb(v)};const f=document.querySelector("#md input,#md textarea");f&&f.focus()}
+const close=()=>$("md").innerHTML="",split=s=>s.split(/[\n,]/).map(x=>x.replace(/›/g,"").trim()).filter(Boolean);
+let tm;function toast(m){const x=$("ts");x.textContent=m;x.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>x.classList.remove("on"),2200)}
+function boom(){for(let i=0;i<36;i++){const c=document.createElement("div");c.className="cf2";c.style.cssText=`left:${Math.random()*100}vw;background:hsl(${Math.random()*360},85%,60%);--x:${(Math.random()-.5)*200}px;animation-delay:${Math.random()*.3}s`;document.body.appendChild(c);setTimeout(()=>c.remove(),1900)}}
+const full=k=>{if(!M[k])return false;const[d,n]=cnt(M[k],k);return n>0&&d==n};
 function openAll(n,k,v){kids(n,k).forEach(([c,kk])=>{if(kids(c,kk).length){v?S.o[kk]=1:delete S.o[kk];openAll(c,kk,v)}})}
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e});
-function menu(){
- const e=V.ex&&all().find(x=>x.id==V.ex);
- $("md").innerHTML=`<div class="md"><div class="bx"><h3>Menu</h3><button data-m="newex">＋ Naya exam jodein</button><button data-m="bk">💾 Backup / Restore</button><button data-m="th">🌓 Theme badlein (Auto/Light/Dark)</button><button data-m="inst">📲 App install karein</button>${e?`<button data-m="rex">↺ Is exam ka progress reset</button>${e.id[0]=="c"?`<button data-m="dex">🗑 Yeh exam delete</button>`:""}`:""}<button data-m="rall">⚠ Sab data reset</button><button data-m="x">Band karein</button></div></div>`}
+document.addEventListener("change",e=>{const s=e.target.dataset.sel;if(s){V[s]=+e.target.value;home()}});
 document.addEventListener("click",ev=>{
  const m=ev.target.closest("[data-m]");
- if(m){const a=m.dataset.m,e=V.ex&&all().find(x=>x.id==V.ex);
-  if(a=="x")close();else if(a=="ok")ask.cb();
-  else if(a=="newex")ask("Naya exam",[{id:"n",p:"Exam ka naam"},{id:"q",p:"Qualification (short)"},{id:"s",t:"a",r:2,p:"Subjects (optional): Maths,Reasoning,GK ... baad me bhi add kar sakte hain"}],"Add",v=>{if(!v.n)return;const x={id:"c"+Date.now(),n:v.n,q:v.q||"-",s:""};S.x.push(x);if(v.s)S.a[x.id]=split(v.s);save();render()});
-  else if(a=="bk"){$("md").innerHTML=`<div class="md"><div class="bx"><h3>Backup / Restore</h3><div class="sm">Copy karke safe rakhein. Restore ke liye purana text paste karke Restore dabayein.</div><textarea id="f_bk" rows="7">${esc(JSON.stringify(S))}</textarea><div class="row" style="margin-top:10px"><button data-m="cp">Copy</button><button class="pr" data-m="rs">Restore</button><button data-m="x">Close</button></div></div></div>`}
-  else if(a=="cp"){const t=$("f_bk");t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}}
-  else if(a=="rs"){try{const o=JSON.parse($("f_bk").value);S=Object.assign({d:{},a:{},x:[],o:{},th:""},o);save();theme();close();render()}catch(e){$("f_bk").value="Invalid backup text"}}
-  else if(a=="th"){S.th=S.th==""?"dark":S.th=="dark"?"light":"";save();theme();close()}
-  else if(a=="inst"){if(dp){dp.prompt();close()}else ask("App install",[],"",null,"Chrome menu (⋮) → “Add to Home screen” / “Install app”. iPhone Safari: Share → “Add to Home Screen”. Phir yeh app jaise khulega aur data phone me save rahega.")}
-  else if(a=="rex")ask("Reset?",[],"Reset",()=>{Object.keys(S.d).forEach(k=>{if(k==e.id||k.startsWith(e.id+"›"))delete S.d[k]});save();render()},"Is exam ke saare checks hat jayenge.");
-  else if(a=="dex")ask("Exam delete?",[],"Delete",()=>{S.x=S.x.filter(x=>x.id!=e.id);Object.keys(S.d).concat(Object.keys(S.a)).forEach(k=>{if(k.startsWith(e.id)){delete S.d[k];delete S.a[k]}});V.ex=null;save();render()});
-  else if(a=="rall")ask("Sab reset?",[],"Haan, reset",()=>{S={d:{},a:{},x:[],o:{},th:S.th};V.ex=null;save();render()},"Saara progress aur custom data delete ho jayega.");
-  return}
- const el=ev.target.closest("[data-a],[data-g]");if(!el)return;
- if(el.dataset.g){V.g=el.dataset.g;return home()}
- const a=el.dataset.a,k=el.dataset.k,n=M[k];
- if(a=="menu")menu();else if(a=="open"){V.ex=k;scrollTo(0,0);exam()}else if(a=="back"){V.ex=null;home()}
- else if(a=="tg"){S.o[k]?delete S.o[k]:S.o[k]=1;save();exam()}
- else if(a=="ck"){const[d,t]=cnt(n,k);setAll(n,k,d!=t);save();exam()}
- else if(a=="all"){const e=all().find(x=>x.id==V.ex);openAll(root(e),e.id,el.dataset.v=="1");save();exam()}
- else if(a=="ad")ask("Jodein: "+(n&&k.indexOf("›")>0?n.n:"Subject/Topic"),[{id:"v",t:"a",p:"Ek line ya comma = ek item"}],"Add",v=>{const it=split(v.v);if(!it.length)return;S.a[k]=(S.a[k]||[]).concat(it);S.o[k]=1;save();exam()});
- else if(a=="del")ask("Delete: "+n.n+"?",[],"Delete",()=>{const i=k.lastIndexOf("›"),p=k.slice(0,i);S.a[p]=(S.a[p]||[]).filter(x=>x!=n.n);Object.keys(S.d).concat(Object.keys(S.a),Object.keys(S.o)).forEach(x=>{if(x==k||x.startsWith(k+"›")){delete S.d[x];delete S.a[x];delete S.o[x]}});save();exam()})
+ if(m){const a=m.dataset.m;if(a=="x")close();else if(a=="ok")ask.cb();else if(a=="cp"){const x=$("f_bk");x.select();try{navigator.clipboard.writeText(x.value)}catch(e){document.execCommand("copy")}toast(t("copied"))}
+  else if(a=="rs"){try{const o=JSON.parse($("f_bk").value);S=Object.assign({d:{},a:{},x:[],o:{},th:"",l:"en",goal:5,h:{},f:{},t:{},r:""},o);save();close();render()}catch(e){toast(t("bad"))}}return}
+ const el=ev.target.closest("[data-a]");if(!el)return;
+ const a=el.dataset.a,k=el.dataset.k,v=el.dataset.v,n=M[k],e=V.ex&&all().find(x=>x.id==V.ex);
+ if(a=="open"){V.ex=k;S.r=k;V.eq="";V.hd=0;save();scrollTo(0,0);render()}
+ else if(a=="back"){V.ex=null;render()}
+ else if(a=="tab"){V.tab=v;V.ex=null;scrollTo(0,0);render()}
+ else if(a=="lang"||a=="lg"){S.l=a=="lg"?v:hi()?"en":"hi";save();render()}
+ else if(a=="th"){const c=["","light","dark","amoled"];S.th=el.dataset.x?v:c[(c.indexOf(S.th)+1)%4];save();render()}
+ else if(a=="grp"){V.g=v;home()}else if(a=="stt"){V.s=v;home()}else if(a=="vw"){V.vw=v;home()}
+ else if(a=="pin"){S.f[k]?delete S.f[k]:S.f[k]=1;save();render()}
+ else if(a=="goal"){S.goal=Math.max(1,Math.min(50,S.goal+ +v));save();render()}
+ else if(a=="tg"){S.o[k]?delete S.o[k]:S.o[k]=1;save();render()}
+ else if(a=="ck"){const[d,tt]=cnt(n,k),top=k.split("›").slice(0,2).join("›"),was=full(top),wasE=full(V.ex),c=setAll(n,k,d!=tt);S.h[today()]=Math.max(0,(S.h[today()]||0)+c);save();render();if(!was&&full(top)){boom();toast(t("sub"))}if(!wasE&&full(V.ex)){boom();toast(t("exd"))}}
+ else if(a=="hide"){V.hd=!V.hd;exam()}
+ else if(a=="expall"){openAll(root(e),e.id,v=="1");save();exam()}
+ else if(a=="ad")ask("＋ "+(k==V.ex?t("add"):LB(n)),[{id:"v",t:"a",p:t("addph")}],t("save"),x=>{const it=split(x.v);if(!it.length)return;S.a[k]=(S.a[k]||[]).concat(it);S.o[k]=1;save();render()});
+ else if(a=="del")ask(t("sure"),[],t("del"),()=>{const i=k.lastIndexOf("›"),p=k.slice(0,i);S.a[p]=(S.a[p]||[]).filter(x=>x!=n.e);[S.d,S.a,S.o].forEach(o=>Object.keys(o).forEach(x=>{if(x==k||x.startsWith(k+"›"))delete o[x]}));save();render()},LB(n));
+ else if(a=="date")ask(t("date"),[{id:"d",t:"d",v:S.t[e.id]||""}],t("save"),x=>{x.d?S.t[e.id]=x.d:delete S.t[e.id];save();render()});
+ else if(a=="rex")ask(t("sure"),[],t("reset"),()=>{Object.keys(S.d).forEach(x=>{if(x==e.id||x.startsWith(e.id+"›"))delete S.d[x]});save();render()},t("sure2"));
+ else if(a=="dex")ask(t("sure"),[],t("del"),()=>{S.x=S.x.filter(x=>x.id!=e.id);[S.d,S.a,S.o].forEach(o=>Object.keys(o).forEach(x=>{if(x.startsWith(e.id))delete o[x]}));V.ex=null;save();render()},t("sure2"));
+ else if(a=="newex")ask(t("newex"),[{id:"n",p:t("nname")},{id:"q",p:t("nq")},{id:"s",t:"a",r:2,p:t("nsub")}],t("save"),x=>{if(!x.n)return;const o={id:"c"+Date.now(),n:x.n,hn:x.n,q:x.q||"-",s:""};S.x.push(o);if(x.s)S.a[o.id]=split(x.s);save();V.tab="home";V.g="mine";render()});
+ else if(a=="bk"){$("md").innerHTML=`<div class="md"><div class="bx"><h3>💾 ${t("bk")}</h3><div class="sm">${t("bkn")}</div><textarea id="f_bk" rows="7">${esc(JSON.stringify(S))}</textarea><div class="row"><button data-m="cp">${t("copy")}</button><button class="pr" data-m="rs">${t("rest")}</button><button data-m="x">${t("cancel")}</button></div></div></div>`}
+ else if(a=="inst"){if(dp)dp.prompt();else ask(t("inst"),[],"",null,t("instn"))}
+ else if(a=="rall")ask(t("sure"),[],t("rall"),()=>{S={d:{},a:{},x:[],o:{},th:S.th,l:S.l,goal:5,h:{},f:{},t:{},r:""};V.ex=null;save();render()},t("sure2"));
 });
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

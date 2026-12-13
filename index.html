@@ -350,10 +350,11 @@ Object.assign(T,X2);
 const BG=[["First topic completed","पहला टॉपिक पूरा",s=>s.D>=1],["3-day streak","3 दिन की स्ट्रीक",s=>s.st>=3],["25 topics completed","25 टॉपिक पूरे",s=>s.D>=25],["100 topics completed","100 टॉपिक पूरे",s=>s.D>=100],["Exam completed","परीक्षा पूर्ण",s=>s.dn>0],["Exam pinned","परीक्षा पिन की",s=>s.pn>0],["Daily goal met","आज का लक्ष्य पूरा",s=>s.td>=s.goal]];
 const save=()=>{try{localStorage.setItem("cgprep",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id),hi=()=>S.l=="hi",t=k=>T[k][hi()?1:0],esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const LB=n=>hi()?n.h:n.e,nm=s=>{const[e,h]=s.split("·");return{e:e.trim(),h:(h||e).trim()}},mk=s=>({...nm(s),c:[]});
+const LB=n=>n.f?n[n.f]:hi()?n.h:n.e,nm=s=>{const[e,h]=s.split("·");return{e:e.trim(),h:(h||e).trim()}},mk=s=>({...nm(s),c:[]});
 function setTheme(){S.th?document.documentElement.setAttribute("data-theme",S.th):document.documentElement.removeAttribute("data-theme");document.documentElement.lang=S.l}setTheme();
 function parse(x){return x.split("\n").map(l=>{const[a,r]=l.split("=");return{...nm(a),c:(r||"").split(",").filter(Boolean).map(s=>{const m=s.match(/^([^\[]+)(?:\[(.*)\])?$/);return{...nm(m[1]),c:m[2]?m[2].split("/").map(mk):[]}})}})}
-const PC={},sub=k=>PC[k]||(PC[k]={...nm(SUB[k][0]),c:parse(SUB[k][1])});
+const FIX={H:"h",E:"e"},tagf=(n,f)=>{n.f=f;n.c.forEach(c=>tagf(c,f))};
+const PC={},sub=k=>{if(!PC[k]){const o={...nm(SUB[k][0]),c:parse(SUB[k][1])};if(FIX[k])tagf(o,FIX[k]);PC[k]=o}return PC[k]};
 const REV={...nm("Practice & Revision·अभ्यास एवं पुनरावृत्ति"),c:REVS.split(",").map(mk)};
 const all=()=>EX.concat(S.x.map(x=>({...x,g:"mine"})));
 const root=e=>({n:e.n,c:[...(e.s||"").split(",").filter(k=>SUB[k]).map(sub),REV]});
